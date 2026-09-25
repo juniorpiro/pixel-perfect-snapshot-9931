@@ -24,12 +24,13 @@ function NotFoundComponent() {
           A página que você procura não existe ou foi movida.
         </p>
         <div className="mt-6">
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            Voltar ao início
-          </Link>
+          <Link to="/" className="btn-7x btn-primary-7x">Voltar ao início</Link>
+          <Link to="/loja" className="btn-7x btn-outline-7x ml-2">Ir para a loja</Link>
+          <p className="mt-6 text-sm text-muted-foreground">
+            Ou veja: <Link to="/loja/prateleiras" className="text-primary underline">Prateleiras</Link> ·{" "}
+            <Link to="/produtos" className="text-primary underline">Produtos</Link> ·{" "}
+            <Link to="/contato" className="text-primary underline">Contato</Link>
+          </p>
         </div>
       </div>
     </div>

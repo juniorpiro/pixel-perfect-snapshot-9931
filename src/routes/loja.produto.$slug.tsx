@@ -13,7 +13,7 @@ export const Route = createFileRoute("/loja/produto/$slug")({
   loader: async ({ params, context }) => {
     const p = await context.queryClient.ensureQueryData(productQuery(params.slug));
     if (!p) throw notFound();
-    return { nome: p.nome, dims: dims(p) };
+    return { nome: p.nome, dims: dims(p), sku: p.sku, preco: p.preco, estoque: p.estoque, cor: p.cor };
   },
   head: ({ loaderData, params }) => {
     if (!loaderData) return { meta: [{ title: "Produto não encontrado | Loja 7X" }, { name: "robots", content: "noindex" }] };
@@ -29,6 +29,32 @@ export const Route = createFileRoute("/loja/produto/$slug")({
         { name: "twitter:card", content: "summary_large_image" },
       ],
       links: [{ rel: "canonical", href: `/loja/produto/${params.slug}` }],
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Product",
+            name: loaderData.nome,
+            sku: loaderData.sku,
+            description,
+            color: loaderData.cor ?? undefined,
+            category: "Prateleiras",
+            brand: { "@type": "Brand", name: "7X Madeira e Ferragens" },
+            ...(loaderData.preco != null
+              ? {
+                  offers: {
+                    "@type": "Offer",
+                    price: loaderData.preco,
+                    priceCurrency: "BRL",
+                    availability: loaderData.estoque > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
+                    url: `/loja/produto/${params.slug}`,
+                  },
+                }
+              : {}),
+          }),
+        },
+      ],
     };
   },
   notFoundComponent: ProdutoNaoEncontrado,
