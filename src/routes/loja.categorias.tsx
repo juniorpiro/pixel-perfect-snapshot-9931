@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageIntro, PageShell } from "@/components/site/PageShell";
 import { StoreNav } from "@/components/store/StoreNav";
-import { CategoryGrid } from "./loja.index";
+import { CategoryGrid } from "@/components/store/CategoryGrid";
 
 export const Route = createFileRoute("/loja/categorias")({
   head: () => ({
