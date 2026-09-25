@@ -17,6 +17,7 @@ import { Route as EntrarRouteImport } from './routes/entrar'
 import { Route as OrcamentoRouteImport } from './routes/orcamento'
 import { Route as ProdutosRouteImport } from './routes/produtos'
 import { Route as ProjetosRouteImport } from './routes/projetos'
+import { Route as RedefinirSenhaRouteImport } from './routes/redefinir-senha'
 import { Route as SolucoesRouteImport } from './routes/solucoes'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
@@ -27,6 +28,7 @@ import { Route as LojaCheckoutRouteImport } from './routes/loja.checkout'
 import { Route as LojaMinhaContaRouteImport } from './routes/loja.minha-conta'
 import { Route as LojaPedidosRouteImport } from './routes/loja.pedidos'
 import { Route as LojaPrateleirasRouteImport } from './routes/loja.prateleiras'
+import { Route as LojaPedidoIdRouteImport } from './routes/loja.pedido.$id'
 import { Route as LojaProdutoSlugRouteImport } from './routes/loja.produto.$slug'
 
 const IndexRoute = IndexRouteImport.update({
@@ -67,6 +69,11 @@ const ProdutosRoute = ProdutosRouteImport.update({
 const ProjetosRoute = ProjetosRouteImport.update({
   id: '/projetos',
   path: '/projetos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RedefinirSenhaRoute = RedefinirSenhaRouteImport.update({
+  id: '/redefinir-senha',
+  path: '/redefinir-senha',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SolucoesRoute = SolucoesRouteImport.update({
@@ -119,6 +126,11 @@ const LojaPrateleirasRoute = LojaPrateleirasRouteImport.update({
   path: '/loja/prateleiras',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LojaPedidoIdRoute = LojaPedidoIdRouteImport.update({
+  id: '/loja/pedido/$id',
+  path: '/loja/pedido/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LojaProdutoSlugRoute = LojaProdutoSlugRouteImport.update({
   id: '/loja/produto/$slug',
   path: '/loja/produto/$slug',
@@ -134,6 +146,7 @@ export interface FileRoutesByFullPath {
   '/orcamento': typeof OrcamentoRoute
   '/produtos': typeof ProdutosRoute
   '/projetos': typeof ProjetosRoute
+  '/redefinir-senha': typeof RedefinirSenhaRoute
   '/solucoes': typeof SolucoesRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/loja/carrinho': typeof LojaCarrinhoRoute
@@ -144,6 +157,7 @@ export interface FileRoutesByFullPath {
   '/loja/prateleiras': typeof LojaPrateleirasRoute
   '/blog/': typeof BlogIndexRoute
   '/loja/': typeof LojaIndexRoute
+  '/loja/pedido/$id': typeof LojaPedidoIdRoute
   '/loja/produto/$slug': typeof LojaProdutoSlugRoute
 }
 export interface FileRoutesByTo {
@@ -155,6 +169,7 @@ export interface FileRoutesByTo {
   '/orcamento': typeof OrcamentoRoute
   '/produtos': typeof ProdutosRoute
   '/projetos': typeof ProjetosRoute
+  '/redefinir-senha': typeof RedefinirSenhaRoute
   '/solucoes': typeof SolucoesRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/loja/carrinho': typeof LojaCarrinhoRoute
@@ -165,6 +180,7 @@ export interface FileRoutesByTo {
   '/loja/prateleiras': typeof LojaPrateleirasRoute
   '/blog': typeof BlogIndexRoute
   '/loja': typeof LojaIndexRoute
+  '/loja/pedido/$id': typeof LojaPedidoIdRoute
   '/loja/produto/$slug': typeof LojaProdutoSlugRoute
 }
 export interface FileRoutesById {
@@ -177,6 +193,7 @@ export interface FileRoutesById {
   '/orcamento': typeof OrcamentoRoute
   '/produtos': typeof ProdutosRoute
   '/projetos': typeof ProjetosRoute
+  '/redefinir-senha': typeof RedefinirSenhaRoute
   '/solucoes': typeof SolucoesRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/loja/carrinho': typeof LojaCarrinhoRoute
@@ -187,6 +204,7 @@ export interface FileRoutesById {
   '/loja/prateleiras': typeof LojaPrateleirasRoute
   '/blog/': typeof BlogIndexRoute
   '/loja/': typeof LojaIndexRoute
+  '/loja/pedido/$id': typeof LojaPedidoIdRoute
   '/loja/produto/$slug': typeof LojaProdutoSlugRoute
 }
 export interface FileRouteTypes {
@@ -200,6 +218,7 @@ export interface FileRouteTypes {
     | '/orcamento'
     | '/produtos'
     | '/projetos'
+    | '/redefinir-senha'
     | '/solucoes'
     | '/blog/$slug'
     | '/loja/carrinho'
@@ -210,6 +229,7 @@ export interface FileRouteTypes {
     | '/loja/prateleiras'
     | '/blog/'
     | '/loja/'
+    | '/loja/pedido/$id'
     | '/loja/produto/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -221,6 +241,7 @@ export interface FileRouteTypes {
     | '/orcamento'
     | '/produtos'
     | '/projetos'
+    | '/redefinir-senha'
     | '/solucoes'
     | '/blog/$slug'
     | '/loja/carrinho'
@@ -231,6 +252,7 @@ export interface FileRouteTypes {
     | '/loja/prateleiras'
     | '/blog'
     | '/loja'
+    | '/loja/pedido/$id'
     | '/loja/produto/$slug'
   id:
     | '__root__'
@@ -242,6 +264,7 @@ export interface FileRouteTypes {
     | '/orcamento'
     | '/produtos'
     | '/projetos'
+    | '/redefinir-senha'
     | '/solucoes'
     | '/blog/$slug'
     | '/loja/carrinho'
@@ -252,6 +275,7 @@ export interface FileRouteTypes {
     | '/loja/prateleiras'
     | '/blog/'
     | '/loja/'
+    | '/loja/pedido/$id'
     | '/loja/produto/$slug'
   fileRoutesById: FileRoutesById
 }
@@ -264,6 +288,7 @@ export interface RootRouteChildren {
   OrcamentoRoute: typeof OrcamentoRoute
   ProdutosRoute: typeof ProdutosRoute
   ProjetosRoute: typeof ProjetosRoute
+  RedefinirSenhaRoute: typeof RedefinirSenhaRoute
   SolucoesRoute: typeof SolucoesRoute
   BlogSlugRoute: typeof BlogSlugRoute
   LojaCarrinhoRoute: typeof LojaCarrinhoRoute
@@ -274,6 +299,7 @@ export interface RootRouteChildren {
   LojaPrateleirasRoute: typeof LojaPrateleirasRoute
   BlogIndexRoute: typeof BlogIndexRoute
   LojaIndexRoute: typeof LojaIndexRoute
+  LojaPedidoIdRoute: typeof LojaPedidoIdRoute
   LojaProdutoSlugRoute: typeof LojaProdutoSlugRoute
 }
 
@@ -333,6 +359,13 @@ declare module '@tanstack/react-router' {
       path: '/projetos'
       fullPath: '/projetos'
       preLoaderRoute: typeof ProjetosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/redefinir-senha': {
+      id: '/redefinir-senha'
+      path: '/redefinir-senha'
+      fullPath: '/redefinir-senha'
+      preLoaderRoute: typeof RedefinirSenhaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/solucoes': {
@@ -405,6 +438,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LojaPrateleirasRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/loja/pedido/$id': {
+      id: '/loja/pedido/$id'
+      path: '/loja/pedido/$id'
+      fullPath: '/loja/pedido/$id'
+      preLoaderRoute: typeof LojaPedidoIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/loja/produto/$slug': {
       id: '/loja/produto/$slug'
       path: '/loja/produto/$slug'
@@ -424,6 +464,7 @@ const rootRouteChildren: RootRouteChildren = {
   OrcamentoRoute: OrcamentoRoute,
   ProdutosRoute: ProdutosRoute,
   ProjetosRoute: ProjetosRoute,
+  RedefinirSenhaRoute: RedefinirSenhaRoute,
   SolucoesRoute: SolucoesRoute,
   BlogSlugRoute: BlogSlugRoute,
   LojaCarrinhoRoute: LojaCarrinhoRoute,
@@ -434,6 +475,7 @@ const rootRouteChildren: RootRouteChildren = {
   LojaPrateleirasRoute: LojaPrateleirasRoute,
   BlogIndexRoute: BlogIndexRoute,
   LojaIndexRoute: LojaIndexRoute,
+  LojaPedidoIdRoute: LojaPedidoIdRoute,
   LojaProdutoSlugRoute: LojaProdutoSlugRoute,
 }
 export const routeTree = rootRouteImport
