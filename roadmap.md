@@ -9,6 +9,16 @@
 - [x] Institucional: Início, Empresa, Soluções/Serviços, Categorias, Projetos, Blog, Contato, Solicitar Orçamento — sem preços, sem marketplaces
 - [x] Remover marketplaces do site público
 
+## Especificação completa (partes)
+- [x] 1 Loja: ordenação, recuperar senha, endereços salvos, detalhes do pedido
+- [x] 2 Painel: vendas no início, duplicar/excluir/importar/exportar produtos
+- [x] 3 Estoque: mínimo, reservado, alerta de estoque baixo, histórico de movimentações
+- [x] 4 Pedidos: 6 status, histórico, cancelamento devolve estoque
+- [ ] 5 Financeiro
+- [ ] 6 Blog e Projetos pelo painel
+- [ ] 7 Orçamento: anexo + LGPD
+- [ ] 8 Integrações de marketplaces (só painel)
+
 ## Bloqueios
 - Preços/estoque/peso: aguardando planilha do cliente
 - Frete Correios/transportadora: requer contrato/credenciais (por enquanto "frete a combinar")
