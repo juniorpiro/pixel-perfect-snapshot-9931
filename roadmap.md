@@ -14,7 +14,7 @@
 - [x] 2 Painel: vendas no início, duplicar/excluir/importar/exportar produtos
 - [x] 3 Estoque: mínimo, reservado, alerta de estoque baixo, histórico de movimentações
 - [x] 4 Pedidos: 6 status, histórico, cancelamento devolve estoque
-- [ ] 5 Financeiro
+- [x] 5 Financeiro
 - [ ] 6 Blog e Projetos pelo painel
 - [ ] 7 Orçamento: anexo + LGPD
 - [ ] 8 Integrações de marketplaces (só painel)
