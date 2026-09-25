@@ -33,7 +33,7 @@ export const company = {
   },
   /** Código do Google Search Console — preencher após a verificação. */
   googleSiteVerification: "",
-} as const;
+};
 
 export const seo = {
   title: "7X Ferragens e Madeiras | Madeiras e Ferragens",
@@ -41,7 +41,7 @@ export const seo = {
     "Encontre madeiras, ferragens e soluções para construção, marcenaria e montagem de móveis na 7X Ferragens e Madeiras.",
   siteName: "7X Ferragens e Madeiras",
   ogImage: "/og-image.jpg",
-} as const;
+};
 
 /** Seções internas da Home (âncoras reais, sem links quebrados). */
 export const sections = {
@@ -51,7 +51,7 @@ export const sections = {
   categorias: "#categorias",
   marketplaces: "#marketplaces",
   contato: "#contato",
-} as const;
+};
 
 export type MarketplaceKey =
   | "mercado-livre"
