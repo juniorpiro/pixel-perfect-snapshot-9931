@@ -60,9 +60,25 @@ export function Contato() {
         </div>
 
         <div className="mt-8">
-          <a href={sections.marketplaces} className="btn-7x btn-primary-7x">
-            Fale conosco
-          </a>
+          {contact.email ? (
+            <a href={`mailto:${contact.email}`} className="btn-7x btn-primary-7x">
+              Fale conosco
+            </a>
+          ) : (
+            <>
+              <button
+                type="button"
+                disabled
+                className="btn-7x btn-primary-7x cursor-not-allowed opacity-50"
+                aria-label="Fale conosco — canais de atendimento em cadastro"
+              >
+                Fale conosco
+              </button>
+              <p className="mt-2 text-xs text-muted-foreground">
+                Telefone, WhatsApp, e-mail e horário serão publicados assim que cadastrados.
+              </p>
+            </>
+          )}
         </div>
       </div>
     </section>
