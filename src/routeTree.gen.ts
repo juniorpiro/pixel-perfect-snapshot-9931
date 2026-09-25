@@ -18,6 +18,9 @@ import { Route as EntrarRouteImport } from './routes/entrar'
 import { Route as OrcamentoRouteImport } from './routes/orcamento'
 import { Route as ProdutosRouteImport } from './routes/produtos'
 import { Route as ProjetosRouteImport } from './routes/projetos'
+import { Route as SolucoesRouteImport } from './routes/solucoes'
+import { Route as BlogIndexRouteImport } from './routes/blog.index'
+import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as LojaIndexRouteImport } from './routes/loja.index'
 import { Route as LojaCarrinhoRouteImport } from './routes/loja.carrinho'
 import { Route as LojaCategoriasRouteImport } from './routes/loja.categorias'
@@ -72,6 +75,21 @@ const ProjetosRoute = ProjetosRouteImport.update({
   path: '/projetos',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SolucoesRoute = SolucoesRouteImport.update({
+  id: '/solucoes',
+  path: '/solucoes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogIndexRoute = BlogIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => BlogRoute,
+} as any)
+const BlogSlugRoute = BlogSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => BlogRoute,
+} as any)
 const LojaIndexRoute = LojaIndexRouteImport.update({
   id: '/loja/',
   path: '/loja/',
@@ -116,38 +134,43 @@ const LojaProdutoSlugRoute = LojaProdutoSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
-  '/blog': typeof BlogRoute
+  '/blog': typeof BlogRouteWithChildren
   '/contato': typeof ContatoRoute
   '/empresa': typeof EmpresaRoute
   '/entrar': typeof EntrarRoute
   '/orcamento': typeof OrcamentoRoute
   '/produtos': typeof ProdutosRoute
   '/projetos': typeof ProjetosRoute
+  '/solucoes': typeof SolucoesRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/loja/carrinho': typeof LojaCarrinhoRoute
   '/loja/categorias': typeof LojaCategoriasRoute
   '/loja/checkout': typeof LojaCheckoutRoute
   '/loja/minha-conta': typeof LojaMinhaContaRoute
   '/loja/pedidos': typeof LojaPedidosRoute
   '/loja/prateleiras': typeof LojaPrateleirasRoute
+  '/blog/': typeof BlogIndexRoute
   '/loja/': typeof LojaIndexRoute
   '/loja/produto/$slug': typeof LojaProdutoSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
-  '/blog': typeof BlogRoute
   '/contato': typeof ContatoRoute
   '/empresa': typeof EmpresaRoute
   '/entrar': typeof EntrarRoute
   '/orcamento': typeof OrcamentoRoute
   '/produtos': typeof ProdutosRoute
   '/projetos': typeof ProjetosRoute
+  '/solucoes': typeof SolucoesRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/loja/carrinho': typeof LojaCarrinhoRoute
   '/loja/categorias': typeof LojaCategoriasRoute
   '/loja/checkout': typeof LojaCheckoutRoute
   '/loja/minha-conta': typeof LojaMinhaContaRoute
   '/loja/pedidos': typeof LojaPedidosRoute
   '/loja/prateleiras': typeof LojaPrateleirasRoute
+  '/blog': typeof BlogIndexRoute
   '/loja': typeof LojaIndexRoute
   '/loja/produto/$slug': typeof LojaProdutoSlugRoute
 }
@@ -155,19 +178,22 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
-  '/blog': typeof BlogRoute
+  '/blog': typeof BlogRouteWithChildren
   '/contato': typeof ContatoRoute
   '/empresa': typeof EmpresaRoute
   '/entrar': typeof EntrarRoute
   '/orcamento': typeof OrcamentoRoute
   '/produtos': typeof ProdutosRoute
   '/projetos': typeof ProjetosRoute
+  '/solucoes': typeof SolucoesRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/loja/carrinho': typeof LojaCarrinhoRoute
   '/loja/categorias': typeof LojaCategoriasRoute
   '/loja/checkout': typeof LojaCheckoutRoute
   '/loja/minha-conta': typeof LojaMinhaContaRoute
   '/loja/pedidos': typeof LojaPedidosRoute
   '/loja/prateleiras': typeof LojaPrateleirasRoute
+  '/blog/': typeof BlogIndexRoute
   '/loja/': typeof LojaIndexRoute
   '/loja/produto/$slug': typeof LojaProdutoSlugRoute
 }
@@ -183,31 +209,36 @@ export interface FileRouteTypes {
     | '/orcamento'
     | '/produtos'
     | '/projetos'
+    | '/solucoes'
+    | '/blog/$slug'
     | '/loja/carrinho'
     | '/loja/categorias'
     | '/loja/checkout'
     | '/loja/minha-conta'
     | '/loja/pedidos'
     | '/loja/prateleiras'
+    | '/blog/'
     | '/loja/'
     | '/loja/produto/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/admin'
-    | '/blog'
     | '/contato'
     | '/empresa'
     | '/entrar'
     | '/orcamento'
     | '/produtos'
     | '/projetos'
+    | '/solucoes'
+    | '/blog/$slug'
     | '/loja/carrinho'
     | '/loja/categorias'
     | '/loja/checkout'
     | '/loja/minha-conta'
     | '/loja/pedidos'
     | '/loja/prateleiras'
+    | '/blog'
     | '/loja'
     | '/loja/produto/$slug'
   id:
@@ -221,12 +252,15 @@ export interface FileRouteTypes {
     | '/orcamento'
     | '/produtos'
     | '/projetos'
+    | '/solucoes'
+    | '/blog/$slug'
     | '/loja/carrinho'
     | '/loja/categorias'
     | '/loja/checkout'
     | '/loja/minha-conta'
     | '/loja/pedidos'
     | '/loja/prateleiras'
+    | '/blog/'
     | '/loja/'
     | '/loja/produto/$slug'
   fileRoutesById: FileRoutesById
@@ -234,13 +268,14 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRoute: typeof AdminRoute
-  BlogRoute: typeof BlogRoute
+  BlogRoute: typeof BlogRouteWithChildren
   ContatoRoute: typeof ContatoRoute
   EmpresaRoute: typeof EmpresaRoute
   EntrarRoute: typeof EntrarRoute
   OrcamentoRoute: typeof OrcamentoRoute
   ProdutosRoute: typeof ProdutosRoute
   ProjetosRoute: typeof ProjetosRoute
+  SolucoesRoute: typeof SolucoesRoute
   LojaCarrinhoRoute: typeof LojaCarrinhoRoute
   LojaCategoriasRoute: typeof LojaCategoriasRoute
   LojaCheckoutRoute: typeof LojaCheckoutRoute
@@ -316,6 +351,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjetosRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/solucoes': {
+      id: '/solucoes'
+      path: '/solucoes'
+      fullPath: '/solucoes'
+      preLoaderRoute: typeof SolucoesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/': {
+      id: '/blog/'
+      path: '/'
+      fullPath: '/blog/'
+      preLoaderRoute: typeof BlogIndexRouteImport
+      parentRoute: typeof BlogRoute
+    }
+    '/blog/$slug': {
+      id: '/blog/$slug'
+      path: '/$slug'
+      fullPath: '/blog/$slug'
+      preLoaderRoute: typeof BlogSlugRouteImport
+      parentRoute: typeof BlogRoute
+    }
     '/loja/': {
       id: '/loja/'
       path: '/loja'
@@ -375,16 +431,29 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface BlogRouteChildren {
+  BlogSlugRoute: typeof BlogSlugRoute
+  BlogIndexRoute: typeof BlogIndexRoute
+}
+
+const BlogRouteChildren: BlogRouteChildren = {
+  BlogSlugRoute: BlogSlugRoute,
+  BlogIndexRoute: BlogIndexRoute,
+}
+
+const BlogRouteWithChildren = BlogRoute._addFileChildren(BlogRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRoute,
-  BlogRoute: BlogRoute,
+  BlogRoute: BlogRouteWithChildren,
   ContatoRoute: ContatoRoute,
   EmpresaRoute: EmpresaRoute,
   EntrarRoute: EntrarRoute,
   OrcamentoRoute: OrcamentoRoute,
   ProdutosRoute: ProdutosRoute,
   ProjetosRoute: ProjetosRoute,
+  SolucoesRoute: SolucoesRoute,
   LojaCarrinhoRoute: LojaCarrinhoRoute,
   LojaCategoriasRoute: LojaCategoriasRoute,
   LojaCheckoutRoute: LojaCheckoutRoute,

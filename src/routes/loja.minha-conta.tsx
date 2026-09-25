@@ -39,7 +39,7 @@ function Conta() {
 
   return (
     <PageShell>
-      <PageIntro eyebrow="Loja virtual" title="Minha conta" />
+      <PageIntro crumbs={[{ label: "Loja", to: "/loja" }, { label: "Minha conta" }]} title="Minha conta" />
       <StoreNav />
       <section className="section-7x">
         <div className="container-7x max-w-lg">

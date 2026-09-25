@@ -64,7 +64,7 @@ function Prateleiras() {
 
   return (
     <PageShell>
-      <PageIntro eyebrow="Loja › Prateleiras" title={sub ? `Prateleiras ${sub.nome}` : "Prateleiras"}>
+      <PageIntro crumbs={[{ label: "Loja", to: "/loja" }, { label: "Prateleiras" }]} title={sub ? `Prateleiras ${sub.nome}` : "Prateleiras"}>
         Prateleiras de parede em MDF com acabamento UV.
       </PageIntro>
       <StoreNav />

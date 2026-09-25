@@ -16,7 +16,7 @@ export const Route = createFileRoute("/loja/categorias")({
   }),
   component: () => (
     <PageShell>
-      <PageIntro eyebrow="Loja virtual" title="Categorias" />
+      <PageIntro crumbs={[{ label: "Loja", to: "/loja" }, { label: "Categorias" }]} title="Categorias" />
       <StoreNav />
       <section className="section-7x">
         <div className="container-7x">

@@ -68,7 +68,7 @@ function Checkout() {
   if (!loading && !user) {
     return (
       <PageShell>
-        <PageIntro eyebrow="Loja virtual" title="Finalizar compra" />
+        <PageIntro crumbs={[{ label: "Loja", to: "/loja" }, { label: "Checkout" }]} title="Finalizar compra" />
         <StoreNav />
         <div className="container-7x py-16 text-center">
           <p className="text-muted-foreground">Entre ou crie sua conta para finalizar a compra.</p>
@@ -86,7 +86,7 @@ function Checkout() {
 
   return (
     <PageShell>
-      <PageIntro eyebrow="Loja virtual" title="Finalizar compra" />
+      <PageIntro crumbs={[{ label: "Loja", to: "/loja" }, { label: "Checkout" }]} title="Finalizar compra" />
       <StoreNav />
       <section className="section-7x">
         <div className="container-7x">

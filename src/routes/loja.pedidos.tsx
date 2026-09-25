@@ -40,7 +40,7 @@ function Pedidos() {
 
   return (
     <PageShell>
-      <PageIntro eyebrow="Minha conta" title="Meus pedidos" />
+      <PageIntro crumbs={[{ label: "Loja", to: "/loja" }, { label: "Pedidos" }]} title="Meus pedidos" />
       <StoreNav />
       <section className="section-7x">
         <div className="container-7x">

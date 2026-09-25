@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { createFileRoute, Link, notFound, useNavigate } from "@tanstack/react-router";
 import { useQuery, useSuspenseQuery } from "@tanstack/react-query";
-import { ChevronLeft, Minus, Plus } from "lucide-react";
+import { Minus, Plus } from "lucide-react";
 import { toast } from "sonner";
-import { PageShell } from "@/components/site/PageShell";
+import { Breadcrumb, PageShell } from "@/components/site/PageShell";
 import { StoreNav } from "@/components/store/StoreNav";
 import { PriceTag, StockTag } from "@/components/store/ProductCard";
 import { canBuy, dims, fmtNum, productPhotos, productQuery, productsQuery } from "@/lib/store";
@@ -89,9 +89,7 @@ function ProductPage() {
       <StoreNav />
       <section className="section-7x">
         <div className="container-7x">
-          <Link to="/loja/prateleiras" className="inline-flex items-center gap-1 text-sm font-semibold text-primary">
-            <ChevronLeft className="h-4 w-4" aria-hidden="true" /> Voltar às prateleiras
-          </Link>
+          <Breadcrumb items={[{ label: "Loja", to: "/loja" }, { label: "Prateleiras", to: "/loja/prateleiras" }, { label: p.nome }]} />
 
           <div className="mt-6 grid gap-8 lg:grid-cols-2">
             <div>
