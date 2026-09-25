@@ -1,19 +1,15 @@
-# 7X Ferragens e Madeiras — Roadmap
+# Roadmap 7X
 
-## Fase 1 — Home (concluída, aguardando aprovação)
-- [x] Design system com as cores da logo (preto, marrom madeira, branco)
-- [x] Header fixo com redução na rolagem + menu mobile
-- [x] Hero, Benefícios, Categorias, Produtos em destaque
-- [x] Onde comprar (marketplaces, sem URLs fictícias)
-- [x] Sobre a empresa, CTA comercial, Contato, Footer
-- [x] SEO: title, description, canonical, robots, OG, schema, sitemap.xml, robots.txt
-- [x] Favicon e og-image gerados a partir da logo
-- [x] Fotos de armazém com MDF e MDP em prateleiras
-- [x] Revisão de responsividade (390px e 1280px), links e acessibilidade
+## Nova arquitetura (Institucional + Loja + Admin) — em andamento
+- [ ] Lovable Cloud: tabelas produtos, categorias, estoque central, pedidos, clientes, papéis (admin)
+- [ ] Migrar os 43 produtos de prateleiras para o banco (cadastro central)
+- [ ] Loja: /loja, /loja/prateleiras, /loja/produto/$slug, busca, filtros, carrinho, checkout (pedido sem pagamento online), minha conta, pedidos
+- [ ] Baixa automática de estoque ao gerar pedido
+- [ ] Admin: dashboard, produtos, categorias, estoque, preços, pedidos, clientes, usuários, configurações, logs, integrações/marketplaces (preparado)
+- [ ] Institucional: Início, Empresa, Soluções/Serviços, Categorias, Projetos, Blog, Contato, Solicitar Orçamento — sem preços, sem marketplaces
+- [ ] Remover marketplaces do site público
 
-## Pedidos do cliente
-- [ ] "prateleiras apenas — pode voltar tudo para prateleiras": aguardando
-      confirmação do escopo (quais imagens/seções devem mostrar prateleiras).
-
-## Fases futuras (não iniciar sem aprovação)
-Institucional → Loja → Marketplaces → Admin → SEO técnico → Testes/Publicação
+## Bloqueios
+- Preços/estoque/peso: aguardando planilha do cliente
+- Frete Correios/transportadora: requer contrato/credenciais (por enquanto "frete a combinar")
+- WhatsApp/e-mail da empresa: não informados
