@@ -11,7 +11,10 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as LojaIndexRouteImport } from './routes/loja.index'
+import { Route as LojaCarrinhoRouteImport } from './routes/loja.carrinho'
 import { Route as LojaCategoriasRouteImport } from './routes/loja.categorias'
+import { Route as LojaPrateleirasRouteImport } from './routes/loja.prateleiras'
+import { Route as LojaProdutoSlugRouteImport } from './routes/loja.produto.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -23,40 +26,86 @@ const LojaIndexRoute = LojaIndexRouteImport.update({
   path: '/loja/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LojaCarrinhoRoute = LojaCarrinhoRouteImport.update({
+  id: '/loja/carrinho',
+  path: '/loja/carrinho',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LojaCategoriasRoute = LojaCategoriasRouteImport.update({
   id: '/loja/categorias',
   path: '/loja/categorias',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LojaPrateleirasRoute = LojaPrateleirasRouteImport.update({
+  id: '/loja/prateleiras',
+  path: '/loja/prateleiras',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LojaProdutoSlugRoute = LojaProdutoSlugRouteImport.update({
+  id: '/loja/produto/$slug',
+  path: '/loja/produto/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/loja/carrinho': typeof LojaCarrinhoRoute
   '/loja/categorias': typeof LojaCategoriasRoute
+  '/loja/prateleiras': typeof LojaPrateleirasRoute
   '/loja/': typeof LojaIndexRoute
+  '/loja/produto/$slug': typeof LojaProdutoSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/loja/carrinho': typeof LojaCarrinhoRoute
   '/loja/categorias': typeof LojaCategoriasRoute
+  '/loja/prateleiras': typeof LojaPrateleirasRoute
   '/loja': typeof LojaIndexRoute
+  '/loja/produto/$slug': typeof LojaProdutoSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/loja/carrinho': typeof LojaCarrinhoRoute
   '/loja/categorias': typeof LojaCategoriasRoute
+  '/loja/prateleiras': typeof LojaPrateleirasRoute
   '/loja/': typeof LojaIndexRoute
+  '/loja/produto/$slug': typeof LojaProdutoSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/loja/categorias' | '/loja/'
+  fullPaths:
+    | '/'
+    | '/loja/carrinho'
+    | '/loja/categorias'
+    | '/loja/prateleiras'
+    | '/loja/'
+    | '/loja/produto/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/loja/categorias' | '/loja'
-  id: '__root__' | '/' | '/loja/categorias' | '/loja/'
+  to:
+    | '/'
+    | '/loja/carrinho'
+    | '/loja/categorias'
+    | '/loja/prateleiras'
+    | '/loja'
+    | '/loja/produto/$slug'
+  id:
+    | '__root__'
+    | '/'
+    | '/loja/carrinho'
+    | '/loja/categorias'
+    | '/loja/prateleiras'
+    | '/loja/'
+    | '/loja/produto/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  LojaCarrinhoRoute: typeof LojaCarrinhoRoute
   LojaCategoriasRoute: typeof LojaCategoriasRoute
+  LojaPrateleirasRoute: typeof LojaPrateleirasRoute
   LojaIndexRoute: typeof LojaIndexRoute
+  LojaProdutoSlugRoute: typeof LojaProdutoSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -75,6 +124,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LojaIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/loja/carrinho': {
+      id: '/loja/carrinho'
+      path: '/loja/carrinho'
+      fullPath: '/loja/carrinho'
+      preLoaderRoute: typeof LojaCarrinhoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/loja/categorias': {
       id: '/loja/categorias'
       path: '/loja/categorias'
@@ -82,13 +138,30 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LojaCategoriasRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/loja/prateleiras': {
+      id: '/loja/prateleiras'
+      path: '/loja/prateleiras'
+      fullPath: '/loja/prateleiras'
+      preLoaderRoute: typeof LojaPrateleirasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/loja/produto/$slug': {
+      id: '/loja/produto/$slug'
+      path: '/loja/produto/$slug'
+      fullPath: '/loja/produto/$slug'
+      preLoaderRoute: typeof LojaProdutoSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  LojaCarrinhoRoute: LojaCarrinhoRoute,
   LojaCategoriasRoute: LojaCategoriasRoute,
+  LojaPrateleirasRoute: LojaPrateleirasRoute,
   LojaIndexRoute: LojaIndexRoute,
+  LojaProdutoSlugRoute: LojaProdutoSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
