@@ -33,7 +33,7 @@ export function Sobre() {
           </dl>
 
           <div className="mt-7">
-            <a href={sections.contato} className="btn-7x btn-outline-7x">
+            <a href={sections.sobre} className="btn-7x btn-outline-7x">
               Conheça nossa história
             </a>
           </div>
