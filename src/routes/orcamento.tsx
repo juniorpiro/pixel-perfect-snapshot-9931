@@ -18,7 +18,7 @@ function Orcamento() {
     setBusy(true);
     const { error } = await supabase.from("quote_requests").insert(f);
     setBusy(false);
-    if (error) return toast.error("Não foi possível enviar. Tente novamente.");
+    if (error) { toast.error("Não foi possível enviar. Tente novamente."); return; }
     setSent(true);
   };
   const input = "mt-1 w-full rounded border border-border px-3 py-2 text-sm font-normal";
