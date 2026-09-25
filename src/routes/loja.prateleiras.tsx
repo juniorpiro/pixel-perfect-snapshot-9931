@@ -16,6 +16,7 @@ const searchSchema = z.object({
   f_comprimento: z.string().optional(),
   f_profundidade: z.string().optional(),
   f_espessura: z.string().optional(),
+  ordem: z.enum(["relevancia", "preco_asc", "preco_desc", "nome", "comprimento"]).optional(),
 });
 
 export const Route = createFileRoute("/loja/prateleiras")({
@@ -58,6 +59,12 @@ function Prateleiras() {
       matchesSearch(p, search.q ?? "") &&
       filterDefs.every((d) => !get(d.key) || d.get(p) === get(d.key)),
   );
+  const ord = search.ordem ?? "relevancia";
+  const price = (x: number | null, dir: 1 | -1) => (x == null ? Infinity : x * dir);
+  if (ord === "preco_asc") list.sort((a, b) => price(a.preco, 1) - price(b.preco, 1));
+  if (ord === "preco_desc") list.sort((a, b) => price(a.preco, -1) - price(b.preco, -1));
+  if (ord === "nome") list.sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
+  if (ord === "comprimento") list.sort((a, b) => (a.comprimento_cm ?? 0) - (b.comprimento_cm ?? 0) || (a.profundidade_cm ?? 0) - (b.profundidade_cm ?? 0));
   const set = (patch: Record<string, string | undefined>) =>
     navigate({ search: (prev) => ({ ...prev, ...patch }), replace: true, resetScroll: false });
   const active = Object.values(search).some(Boolean);
@@ -110,8 +117,18 @@ function Prateleiras() {
                 </label>
               ))}
             </div>
-            <div className="mt-3 flex items-center justify-between text-sm">
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-3 text-sm">
               <span className="text-muted-foreground" aria-live="polite">{list.length} {list.length === 1 ? "produto" : "produtos"}</span>
+              <label className="flex items-center gap-2">
+                <span className="text-muted-foreground">Ordenar por</span>
+                <select value={ord} onChange={(e) => set({ ordem: e.target.value === "relevancia" ? undefined : e.target.value })} className="rounded border border-border bg-background px-2 py-1">
+                  <option value="relevancia">Relevância</option>
+                  <option value="preco_asc">Menor preço</option>
+                  <option value="preco_desc">Maior preço</option>
+                  <option value="nome">Nome (A–Z)</option>
+                  <option value="comprimento">Medida</option>
+                </select>
+              </label>
               {active && (
                 <button type="button" onClick={() => navigate({ search: {}, replace: true })} className="font-semibold text-primary underline">
                   Limpar filtros
