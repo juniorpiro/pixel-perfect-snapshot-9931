@@ -44,7 +44,7 @@ function Carrinho() {
   const { items, setQty, remove, subtotal } = useCart();
   return (
     <PageShell>
-      <PageIntro eyebrow="Loja virtual" title="Carrinho" />
+      <PageIntro crumbs={[{ label: "Loja", to: "/loja" }, { label: "Carrinho" }]} title="Carrinho" />
       <StoreNav />
       <section className="section-7x">
         <div className="container-7x">

@@ -20,7 +20,7 @@ export const Route = createFileRoute("/loja/")({
 function LojaHome() {
   return (
     <PageShell>
-      <PageIntro eyebrow="Loja virtual" title="Loja 7X Madeira e Ferragens">
+      <PageIntro crumbs={[{ label: "Loja" }]} title="Loja 7X Madeira e Ferragens">
         Prateleiras de parede em MDF com acabamento UV. Compre online e acompanhe seu pedido.
       </PageIntro>
       <StoreNav />

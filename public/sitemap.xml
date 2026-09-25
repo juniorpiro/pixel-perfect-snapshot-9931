@@ -2,10 +2,13 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>/</loc></url>
   <url><loc>/empresa</loc></url>
+  <url><loc>/solucoes</loc></url>
   <url><loc>/produtos</loc></url>
-  <url><loc>/servicos</loc></url>
   <url><loc>/projetos</loc></url>
   <url><loc>/blog</loc></url>
+  <url><loc>/blog/como-escolher-a-profundidade-da-prateleira</loc></url>
+  <url><loc>/blog/mdf-ou-mdp-qual-a-diferenca</loc></url>
+  <url><loc>/blog/cuidados-com-acabamento-uv</loc></url>
   <url><loc>/contato</loc></url>
   <url><loc>/orcamento</loc></url>
   <url><loc>/loja</loc></url>

@@ -11,19 +11,20 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/admin'
-import { Route as BlogRouteImport } from './routes/blog'
 import { Route as ContatoRouteImport } from './routes/contato'
 import { Route as EmpresaRouteImport } from './routes/empresa'
 import { Route as EntrarRouteImport } from './routes/entrar'
 import { Route as OrcamentoRouteImport } from './routes/orcamento'
 import { Route as ProdutosRouteImport } from './routes/produtos'
 import { Route as ProjetosRouteImport } from './routes/projetos'
-import { Route as ServicosRouteImport } from './routes/servicos'
+import { Route as SolucoesRouteImport } from './routes/solucoes'
+import { Route as BlogIndexRouteImport } from './routes/blog.index'
+import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as LojaIndexRouteImport } from './routes/loja.index'
 import { Route as LojaCarrinhoRouteImport } from './routes/loja.carrinho'
 import { Route as LojaCategoriasRouteImport } from './routes/loja.categorias'
 import { Route as LojaCheckoutRouteImport } from './routes/loja.checkout'
-import { Route as LojaContaRouteImport } from './routes/loja.conta'
+import { Route as LojaMinhaContaRouteImport } from './routes/loja.minha-conta'
 import { Route as LojaPedidosRouteImport } from './routes/loja.pedidos'
 import { Route as LojaPrateleirasRouteImport } from './routes/loja.prateleiras'
 import { Route as LojaProdutoSlugRouteImport } from './routes/loja.produto.$slug'
@@ -36,11 +37,6 @@ const IndexRoute = IndexRouteImport.update({
 const AdminRoute = AdminRouteImport.update({
   id: '/admin',
   path: '/admin',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const BlogRoute = BlogRouteImport.update({
-  id: '/blog',
-  path: '/blog',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContatoRoute = ContatoRouteImport.update({
@@ -73,9 +69,19 @@ const ProjetosRoute = ProjetosRouteImport.update({
   path: '/projetos',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ServicosRoute = ServicosRouteImport.update({
-  id: '/servicos',
-  path: '/servicos',
+const SolucoesRoute = SolucoesRouteImport.update({
+  id: '/solucoes',
+  path: '/solucoes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogIndexRoute = BlogIndexRouteImport.update({
+  id: '/blog/',
+  path: '/blog/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogSlugRoute = BlogSlugRouteImport.update({
+  id: '/blog/$slug',
+  path: '/blog/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LojaIndexRoute = LojaIndexRouteImport.update({
@@ -98,9 +104,9 @@ const LojaCheckoutRoute = LojaCheckoutRouteImport.update({
   path: '/loja/checkout',
   getParentRoute: () => rootRouteImport,
 } as any)
-const LojaContaRoute = LojaContaRouteImport.update({
-  id: '/loja/conta',
-  path: '/loja/conta',
+const LojaMinhaContaRoute = LojaMinhaContaRouteImport.update({
+  id: '/loja/minha-conta',
+  path: '/loja/minha-conta',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LojaPedidosRoute = LojaPedidosRouteImport.update({
@@ -122,40 +128,42 @@ const LojaProdutoSlugRoute = LojaProdutoSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
-  '/blog': typeof BlogRoute
   '/contato': typeof ContatoRoute
   '/empresa': typeof EmpresaRoute
   '/entrar': typeof EntrarRoute
   '/orcamento': typeof OrcamentoRoute
   '/produtos': typeof ProdutosRoute
   '/projetos': typeof ProjetosRoute
-  '/servicos': typeof ServicosRoute
+  '/solucoes': typeof SolucoesRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/loja/carrinho': typeof LojaCarrinhoRoute
   '/loja/categorias': typeof LojaCategoriasRoute
   '/loja/checkout': typeof LojaCheckoutRoute
-  '/loja/conta': typeof LojaContaRoute
+  '/loja/minha-conta': typeof LojaMinhaContaRoute
   '/loja/pedidos': typeof LojaPedidosRoute
   '/loja/prateleiras': typeof LojaPrateleirasRoute
+  '/blog/': typeof BlogIndexRoute
   '/loja/': typeof LojaIndexRoute
   '/loja/produto/$slug': typeof LojaProdutoSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
-  '/blog': typeof BlogRoute
   '/contato': typeof ContatoRoute
   '/empresa': typeof EmpresaRoute
   '/entrar': typeof EntrarRoute
   '/orcamento': typeof OrcamentoRoute
   '/produtos': typeof ProdutosRoute
   '/projetos': typeof ProjetosRoute
-  '/servicos': typeof ServicosRoute
+  '/solucoes': typeof SolucoesRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/loja/carrinho': typeof LojaCarrinhoRoute
   '/loja/categorias': typeof LojaCategoriasRoute
   '/loja/checkout': typeof LojaCheckoutRoute
-  '/loja/conta': typeof LojaContaRoute
+  '/loja/minha-conta': typeof LojaMinhaContaRoute
   '/loja/pedidos': typeof LojaPedidosRoute
   '/loja/prateleiras': typeof LojaPrateleirasRoute
+  '/blog': typeof BlogIndexRoute
   '/loja': typeof LojaIndexRoute
   '/loja/produto/$slug': typeof LojaProdutoSlugRoute
 }
@@ -163,20 +171,21 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
-  '/blog': typeof BlogRoute
   '/contato': typeof ContatoRoute
   '/empresa': typeof EmpresaRoute
   '/entrar': typeof EntrarRoute
   '/orcamento': typeof OrcamentoRoute
   '/produtos': typeof ProdutosRoute
   '/projetos': typeof ProjetosRoute
-  '/servicos': typeof ServicosRoute
+  '/solucoes': typeof SolucoesRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/loja/carrinho': typeof LojaCarrinhoRoute
   '/loja/categorias': typeof LojaCategoriasRoute
   '/loja/checkout': typeof LojaCheckoutRoute
-  '/loja/conta': typeof LojaContaRoute
+  '/loja/minha-conta': typeof LojaMinhaContaRoute
   '/loja/pedidos': typeof LojaPedidosRoute
   '/loja/prateleiras': typeof LojaPrateleirasRoute
+  '/blog/': typeof BlogIndexRoute
   '/loja/': typeof LojaIndexRoute
   '/loja/produto/$slug': typeof LojaProdutoSlugRoute
 }
@@ -185,60 +194,63 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/admin'
-    | '/blog'
     | '/contato'
     | '/empresa'
     | '/entrar'
     | '/orcamento'
     | '/produtos'
     | '/projetos'
-    | '/servicos'
+    | '/solucoes'
+    | '/blog/$slug'
     | '/loja/carrinho'
     | '/loja/categorias'
     | '/loja/checkout'
-    | '/loja/conta'
+    | '/loja/minha-conta'
     | '/loja/pedidos'
     | '/loja/prateleiras'
+    | '/blog/'
     | '/loja/'
     | '/loja/produto/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/admin'
-    | '/blog'
     | '/contato'
     | '/empresa'
     | '/entrar'
     | '/orcamento'
     | '/produtos'
     | '/projetos'
-    | '/servicos'
+    | '/solucoes'
+    | '/blog/$slug'
     | '/loja/carrinho'
     | '/loja/categorias'
     | '/loja/checkout'
-    | '/loja/conta'
+    | '/loja/minha-conta'
     | '/loja/pedidos'
     | '/loja/prateleiras'
+    | '/blog'
     | '/loja'
     | '/loja/produto/$slug'
   id:
     | '__root__'
     | '/'
     | '/admin'
-    | '/blog'
     | '/contato'
     | '/empresa'
     | '/entrar'
     | '/orcamento'
     | '/produtos'
     | '/projetos'
-    | '/servicos'
+    | '/solucoes'
+    | '/blog/$slug'
     | '/loja/carrinho'
     | '/loja/categorias'
     | '/loja/checkout'
-    | '/loja/conta'
+    | '/loja/minha-conta'
     | '/loja/pedidos'
     | '/loja/prateleiras'
+    | '/blog/'
     | '/loja/'
     | '/loja/produto/$slug'
   fileRoutesById: FileRoutesById
@@ -246,20 +258,21 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRoute: typeof AdminRoute
-  BlogRoute: typeof BlogRoute
   ContatoRoute: typeof ContatoRoute
   EmpresaRoute: typeof EmpresaRoute
   EntrarRoute: typeof EntrarRoute
   OrcamentoRoute: typeof OrcamentoRoute
   ProdutosRoute: typeof ProdutosRoute
   ProjetosRoute: typeof ProjetosRoute
-  ServicosRoute: typeof ServicosRoute
+  SolucoesRoute: typeof SolucoesRoute
+  BlogSlugRoute: typeof BlogSlugRoute
   LojaCarrinhoRoute: typeof LojaCarrinhoRoute
   LojaCategoriasRoute: typeof LojaCategoriasRoute
   LojaCheckoutRoute: typeof LojaCheckoutRoute
-  LojaContaRoute: typeof LojaContaRoute
+  LojaMinhaContaRoute: typeof LojaMinhaContaRoute
   LojaPedidosRoute: typeof LojaPedidosRoute
   LojaPrateleirasRoute: typeof LojaPrateleirasRoute
+  BlogIndexRoute: typeof BlogIndexRoute
   LojaIndexRoute: typeof LojaIndexRoute
   LojaProdutoSlugRoute: typeof LojaProdutoSlugRoute
 }
@@ -278,13 +291,6 @@ declare module '@tanstack/react-router' {
       path: '/admin'
       fullPath: '/admin'
       preLoaderRoute: typeof AdminRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog': {
-      id: '/blog'
-      path: '/blog'
-      fullPath: '/blog'
-      preLoaderRoute: typeof BlogRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contato': {
@@ -329,11 +335,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjetosRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/servicos': {
-      id: '/servicos'
-      path: '/servicos'
-      fullPath: '/servicos'
-      preLoaderRoute: typeof ServicosRouteImport
+    '/solucoes': {
+      id: '/solucoes'
+      path: '/solucoes'
+      fullPath: '/solucoes'
+      preLoaderRoute: typeof SolucoesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/': {
+      id: '/blog/'
+      path: '/blog'
+      fullPath: '/blog/'
+      preLoaderRoute: typeof BlogIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/$slug': {
+      id: '/blog/$slug'
+      path: '/blog/$slug'
+      fullPath: '/blog/$slug'
+      preLoaderRoute: typeof BlogSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/loja/': {
@@ -364,11 +384,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LojaCheckoutRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/loja/conta': {
-      id: '/loja/conta'
-      path: '/loja/conta'
-      fullPath: '/loja/conta'
-      preLoaderRoute: typeof LojaContaRouteImport
+    '/loja/minha-conta': {
+      id: '/loja/minha-conta'
+      path: '/loja/minha-conta'
+      fullPath: '/loja/minha-conta'
+      preLoaderRoute: typeof LojaMinhaContaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/loja/pedidos': {
@@ -398,20 +418,21 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRoute,
-  BlogRoute: BlogRoute,
   ContatoRoute: ContatoRoute,
   EmpresaRoute: EmpresaRoute,
   EntrarRoute: EntrarRoute,
   OrcamentoRoute: OrcamentoRoute,
   ProdutosRoute: ProdutosRoute,
   ProjetosRoute: ProjetosRoute,
-  ServicosRoute: ServicosRoute,
+  SolucoesRoute: SolucoesRoute,
+  BlogSlugRoute: BlogSlugRoute,
   LojaCarrinhoRoute: LojaCarrinhoRoute,
   LojaCategoriasRoute: LojaCategoriasRoute,
   LojaCheckoutRoute: LojaCheckoutRoute,
-  LojaContaRoute: LojaContaRoute,
+  LojaMinhaContaRoute: LojaMinhaContaRoute,
   LojaPedidosRoute: LojaPedidosRoute,
   LojaPrateleirasRoute: LojaPrateleirasRoute,
+  BlogIndexRoute: BlogIndexRoute,
   LojaIndexRoute: LojaIndexRoute,
   LojaProdutoSlugRoute: LojaProdutoSlugRoute,
 }
