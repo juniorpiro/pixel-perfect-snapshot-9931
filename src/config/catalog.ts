@@ -1,15 +1,19 @@
 /**
- * Estrutura de catálogo preparada para a futura loja.
- * Os dados abaixo são demonstrativos e identificados como temporários.
- * Nenhuma marca, especificação, preço ou código real foi inventado.
+ * Catálogo de PRATELEIRAS DE PAREDE em MDF/madeira.
+ * Modelos e medidas abaixo são exemplos de catálogo (demonstrativos) até o
+ * cadastro real. Nenhum preço, SKU ou marca foi inventado.
  */
 
-import catMadeiras from "@/assets/cat-madeiras.jpg";
-import catFerragens from "@/assets/cat-ferragens.jpg";
-import catAcessorios from "@/assets/cat-acessorios.jpg";
-import catFerramentas from "@/assets/cat-ferramentas.jpg";
-import catMarcenaria from "@/assets/cat-marcenaria.jpg";
-import catConstrucao from "@/assets/cat-construcao.jpg";
+import pratBranca from "@/assets/prat-branca.jpg";
+import pratPreta from "@/assets/prat-preta.jpg";
+import pratAmadeirada from "@/assets/prat-amadeirada.jpg";
+import pratColorida from "@/assets/prat-colorida.jpg";
+import pratFlutuante from "@/assets/prat-flutuante.jpg";
+import pratSuporte from "@/assets/prat-suporte.jpg";
+import pratGrossa from "@/assets/prat-grossa.jpg";
+import pratSobMedida from "@/assets/prat-sob-medida.jpg";
+import pratChanfro from "@/assets/prat-chanfro.jpg";
+import pratIsolada from "@/assets/prat-isolada.jpg";
 
 export type Category = {
   slug: string;
@@ -20,120 +24,120 @@ export type Category = {
 };
 
 export const categories: Category[] = [
-  {
-    slug: "madeiras",
-    name: "Madeiras",
-    description: "Chapas, painéis e peças de madeira para obra e marcenaria.",
-    image: catMadeiras,
-    imageAlt: "Madeiras para construção e marcenaria",
-  },
-  {
-    slug: "ferragens",
-    name: "Ferragens",
-    description: "Dobradiças, suportes, parafusos e fixação em geral.",
-    image: catFerragens,
-    imageAlt: "Ferragens para construção e montagem de móveis",
-  },
-  {
-    slug: "acessorios",
-    name: "Acessórios",
-    description: "Corrediças, puxadores, rodízios e complementos para móveis.",
-    image: catAcessorios,
-    imageAlt: "Acessórios e complementos para montagem de móveis",
-  },
-  {
-    slug: "ferramentas",
-    name: "Ferramentas",
-    description: "Ferramentas manuais e elétricas para o trabalho diário.",
-    image: catFerramentas,
-    imageAlt: "Ferramentas manuais e elétricas para obra e marcenaria",
-  },
-  {
-    slug: "materiais-para-marcenaria",
-    name: "Materiais para Marcenaria",
-    description: "Itens de acabamento e montagem usados na marcenaria.",
-    image: catMarcenaria,
-    imageAlt: "Materiais de marcenaria sobre bancada de trabalho",
-  },
-  {
-    slug: "materiais-para-construcao",
-    name: "Materiais para Construção",
-    description: "Materiais de base para etapas da sua obra.",
-    image: catConstrucao,
-    imageAlt: "Materiais para construção estocados em obra",
-  },
+  { slug: "brancas", name: "Prateleiras Brancas", description: "MDF branco com acabamento liso, para ambientes claros e limpos.", image: pratBranca, imageAlt: "Prateleira branca de MDF instalada em parede cinza clara" },
+  { slug: "pretas", name: "Prateleiras Pretas", description: "MDF preto fosco para composições modernas e industriais.", image: pratPreta, imageAlt: "Prateleira preta fosca de MDF fixada em parede branca" },
+  { slug: "amadeiradas", name: "Prateleiras Amadeiradas", description: "Padrões madeirados que trazem calor ao ambiente.", image: pratAmadeirada, imageAlt: "Prateleira amadeirada tom carvalho fixada na parede" },
+  { slug: "coloridas", name: "Prateleiras Coloridas", description: "Bege, cinza, verde, terracota e outras cores de MDF.", image: pratColorida, imageAlt: "Três prateleiras de MDF nas cores verde, terracota e bege" },
+  { slug: "flutuantes", name: "Prateleiras Flutuantes", description: "Fixação invisível: a chapa parece flutuar na parede.", image: pratFlutuante, imageAlt: "Prateleira flutuante cinza sem suportes aparentes" },
+  { slug: "com-suporte", name: "Prateleiras com Suporte", description: "Chapa de MDF apoiada em suportes metálicos discretos.", image: pratSuporte, imageAlt: "Prateleira de madeira apoiada em dois suportes pretos" },
+  { slug: "grossas", name: "Prateleiras Grossas", description: "Espessura robusta em MDF de 25 mm ou mais.", image: pratGrossa, imageAlt: "Detalhe da espessura de uma prateleira grossa de MDF" },
+  { slug: "sob-medida", name: "Prateleiras Sob Medida", description: "Comprimento, profundidade e cor cortados para o seu espaço.", image: pratSobMedida, imageAlt: "Marceneiro medindo chapa de MDF para prateleira sob medida" },
 ];
 
-/**
- * Modelo de produto preparado para receber dados reais do banco de dados
- * (SKU, estoque, preço e integração com marketplaces) em fase futura.
- */
+export type Photo = { src: string; alt: string };
+
 export type Product = {
   id: string;
   name: string;
-  categorySlug: string;
-  categoryName: string;
-  price: number | null;
-  promoPrice: number | null;
-  sku: string | null;
-  availability: "em-breve" | "disponivel" | "indisponivel";
-  image: string;
-  imageAlt: string;
+  categorySlugs: string[];
+  cor: string;
+  material: string;
+  espessura: string;
+  comprimento: string;
+  profundidade: string;
+  fixacao: string;
+  acabamento: string;
+  descricao: string;
+  photos: Photo[];
   /** Conteúdo demonstrativo enquanto o catálogo real não está cadastrado. */
   demo: true;
 };
 
-export const featuredProducts: Product[] = [
+export const products: Product[] = [
   {
-    id: "demo-1",
-    name: "Madeira — item de catálogo",
-    categorySlug: "madeiras",
-    categoryName: "Madeiras",
-    price: null,
-    promoPrice: null,
-    sku: null,
-    availability: "em-breve",
-    image: catMadeiras,
-    imageAlt: "Madeiras para construção e marcenaria",
-    demo: true,
+    id: "flutuante-branca", name: "Prateleira Flutuante Branca", categorySlugs: ["brancas", "flutuantes"],
+    cor: "Branco", material: "MDF", espessura: "18 mm", comprimento: "80 cm", profundidade: "20 cm", fixacao: "Invisível", acabamento: "Reto",
+    descricao: "Chapa única de MDF branco com fixação oculta. Visual limpo e minimalista para salas, quartos e escritórios.",
+    photos: [
+      { src: pratBranca, alt: "Prateleira flutuante branca instalada na parede" },
+      { src: pratChanfro, alt: "Detalhe da borda de prateleira branca de MDF" },
+    ], demo: true,
   },
   {
-    id: "demo-2",
-    name: "Ferragem — item de catálogo",
-    categorySlug: "ferragens",
-    categoryName: "Ferragens",
-    price: null,
-    promoPrice: null,
-    sku: null,
-    availability: "em-breve",
-    image: catFerragens,
-    imageAlt: "Ferragens para construção e montagem de móveis",
-    demo: true,
+    id: "flutuante-preta", name: "Prateleira Flutuante Preta", categorySlugs: ["pretas", "flutuantes"],
+    cor: "Preto", material: "MDF", espessura: "18 mm", comprimento: "100 cm", profundidade: "20 cm", fixacao: "Invisível", acabamento: "Reto",
+    descricao: "MDF preto fosco em chapa reta, fixação invisível. Ideal para composições modernas e industriais.",
+    photos: [{ src: pratPreta, alt: "Prateleira flutuante preta em parede branca" }], demo: true,
   },
   {
-    id: "demo-3",
-    name: "Acessório — item de catálogo",
-    categorySlug: "acessorios",
-    categoryName: "Acessórios",
-    price: null,
-    promoPrice: null,
-    sku: null,
-    availability: "em-breve",
-    image: catAcessorios,
-    imageAlt: "Acessórios e complementos para montagem de móveis",
-    demo: true,
+    id: "flutuante-carvalho", name: "Prateleira Flutuante Carvalho", categorySlugs: ["amadeiradas", "flutuantes"],
+    cor: "Amadeirado", material: "MDF", espessura: "25 mm", comprimento: "90 cm", profundidade: "20 cm", fixacao: "Invisível", acabamento: "Reto",
+    descricao: "Padrão amadeirado tom carvalho com fixação oculta, trazendo calor ao ambiente sem perder a leveza.",
+    photos: [
+      { src: pratAmadeirada, alt: "Prateleira amadeirada instalada em parede off-white" },
+      { src: pratIsolada, alt: "Prateleira amadeirada isolada em fundo branco" },
+    ], demo: true,
   },
   {
-    id: "demo-4",
-    name: "Ferramenta — item de catálogo",
-    categorySlug: "ferramentas",
-    categoryName: "Ferramentas",
-    price: null,
-    promoPrice: null,
-    sku: null,
-    availability: "em-breve",
-    image: catFerramentas,
-    imageAlt: "Ferramentas manuais e elétricas para obra e marcenaria",
-    demo: true,
+    id: "flutuante-cinza", name: "Prateleira Flutuante Cinza", categorySlugs: ["coloridas", "flutuantes"],
+    cor: "Cinza", material: "MDF", espessura: "18 mm", comprimento: "120 cm", profundidade: "20 cm", fixacao: "Invisível", acabamento: "Reto",
+    descricao: "Chapa longa em MDF cinza com fixação totalmente oculta. A peça parece flutuar na parede.",
+    photos: [{ src: pratFlutuante, alt: "Prateleira flutuante cinza longa sem suportes aparentes" }], demo: true,
+  },
+  {
+    id: "colorida", name: "Prateleira MDF Colorida", categorySlugs: ["coloridas", "flutuantes"],
+    cor: "Colorido", material: "MDF", espessura: "18 mm", comprimento: "100 cm", profundidade: "15 cm", fixacao: "Invisível", acabamento: "Reto",
+    descricao: "Disponível em verde, terracota, bege e outras cores de MDF. Combine cores na mesma parede.",
+    photos: [{ src: pratColorida, alt: "Prateleiras de MDF nas cores verde, terracota e bege" }], demo: true,
+  },
+  {
+    id: "com-suporte", name: "Prateleira Amadeirada com Suporte", categorySlugs: ["amadeiradas", "com-suporte"],
+    cor: "Amadeirado", material: "MDF", espessura: "18 mm", comprimento: "80 cm", profundidade: "20 cm", fixacao: "Suporte aparente", acabamento: "Reto",
+    descricao: "Chapa de MDF amadeirado apoiada em dois suportes metálicos pretos discretos. Maior capacidade de carga.",
+    photos: [
+      { src: pratSuporte, alt: "Prateleira amadeirada com suportes metálicos pretos" },
+      { src: pratIsolada, alt: "Chapa amadeirada isolada mostrando espessura e profundidade" },
+    ], demo: true,
+  },
+  {
+    id: "grossa", name: "Prateleira MDF Grossa", categorySlugs: ["amadeiradas", "grossas", "flutuantes"],
+    cor: "Amadeirado", material: "MDF", espessura: "50 mm", comprimento: "100 cm", profundidade: "25 cm", fixacao: "Invisível", acabamento: "Reto",
+    descricao: "Visual robusto com grande espessura aparente. Destaca a profundidade da peça e o padrão madeirado.",
+    photos: [
+      { src: pratGrossa, alt: "Detalhe da espessura de prateleira grossa de MDF" },
+      { src: pratAmadeirada, alt: "Prateleira amadeirada instalada na parede" },
+    ], demo: true,
+  },
+  {
+    id: "chanfro-branca", name: "Prateleira Branca com Chanfro", categorySlugs: ["brancas", "flutuantes"],
+    cor: "Branco", material: "MDF", espessura: "25 mm", comprimento: "80 cm", profundidade: "20 cm", fixacao: "Invisível", acabamento: "Chanfrado",
+    descricao: "Borda frontal com chanfro inclinado, que deixa a prateleira visualmente mais fina e sofisticada.",
+    photos: [
+      { src: pratChanfro, alt: "Detalhe do chanfro na borda de prateleira branca" },
+      { src: pratBranca, alt: "Prateleira branca instalada na parede" },
+    ], demo: true,
+  },
+  {
+    id: "sob-medida", name: "Prateleira Sob Medida", categorySlugs: ["sob-medida"],
+    cor: "Sob consulta", material: "MDF", espessura: "Sob consulta", comprimento: "Sob consulta", profundidade: "Sob consulta", fixacao: "Sob consulta", acabamento: "Sob consulta",
+    descricao: "Informe as medidas do seu espaço, a cor e o tipo de fixação. Cortamos a chapa de MDF para você.",
+    photos: [
+      { src: pratSobMedida, alt: "Marceneiro medindo chapa de MDF para prateleira sob medida" },
+      { src: pratIsolada, alt: "Chapa de MDF amadeirada isolada" },
+    ], demo: true,
   },
 ];
+
+export const filterKeys = [
+  { key: "cor", label: "Cor" },
+  { key: "comprimento", label: "Comprimento" },
+  { key: "profundidade", label: "Profundidade" },
+  { key: "espessura", label: "Espessura" },
+  { key: "fixacao", label: "Tipo de fixação" },
+  { key: "material", label: "Material" },
+  { key: "acabamento", label: "Acabamento" },
+] as const;
+
+export type FilterKey = (typeof filterKeys)[number]["key"];
+
+export const CATEGORY_EVENT = "7x:categoria";
