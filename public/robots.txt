@@ -1,4 +1,12 @@
 User-agent: *
 Allow: /
+Disallow: /admin
+Disallow: /entrar
+Disallow: /redefinir-senha
+Disallow: /loja/carrinho
+Disallow: /loja/checkout
+Disallow: /loja/minha-conta
+Disallow: /loja/pedidos
+Disallow: /loja/pedido/
 
-Sitemap: /sitemap.xml
+Sitemap: https://pixel-perfect-snapshot-9931.lovable.app/sitemap.xml
