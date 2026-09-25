@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import logo from "@/assets/logo-7x.png.asset.json";
+import logo from "@/assets/logo-7x-rodape.webp.asset.json";
 import { company } from "@/config/site";
 
 export function Footer() {
@@ -17,7 +17,7 @@ export function Footer() {
               height={640}
               loading="lazy"
               decoding="async"
-              className="h-9 w-auto brightness-0 invert"
+              className="h-9 w-auto"
             />
             <ul className="mt-5 space-y-2 text-sm text-white/70">
               <li><Link to="/" className="transition-colors hover:text-primary">Início</Link></li>

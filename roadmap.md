@@ -23,3 +23,8 @@
 - Preços/estoque/peso: aguardando planilha do cliente
 - Frete Correios/transportadora: requer contrato/credenciais (por enquanto "frete a combinar")
 - WhatsApp/e-mail da empresa: não informados
+
+## Etapa final SEO (pasted-3)
+- [x] Logo do rodapé (texto branco, X original), robots.txt, sitemap absoluto, canonicals da loja, Product schema, 404 com loja
+- [ ] Área SEO/Backlinks no painel
+- [ ] Search Console (precisa acesso/domínio oficial)
