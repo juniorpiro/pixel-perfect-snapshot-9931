@@ -3,9 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Header } from "@/components/site/Header";
 import { Hero } from "@/components/site/Hero";
 import { Beneficios } from "@/components/site/Beneficios";
-import { Categorias } from "@/components/site/Categorias";
-import { ProdutosDestaque } from "@/components/site/ProdutosDestaque";
-import { Marketplaces } from "@/components/site/Marketplaces";
+import { NossosProdutos } from "@/components/site/NossosProdutos";
 import { Sobre } from "@/components/site/Sobre";
 import { CtaComercial } from "@/components/site/CtaComercial";
 import { Contato } from "@/components/site/Contato";
@@ -73,9 +71,7 @@ function Home() {
       <main className="flex-1">
         <Hero />
         <Beneficios />
-        <Categorias />
-        <ProdutosDestaque />
-        <Marketplaces />
+        <NossosProdutos />
         <Sobre />
         <CtaComercial />
         <Contato />

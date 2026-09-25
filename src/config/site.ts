@@ -46,36 +46,7 @@ export const seo = {
 /** Seções internas da Home (âncoras reais, sem links quebrados). */
 export const sections = {
   inicio: "/#inicio",
-  sobre: "/#sobre",
+  sobre: "/empresa",
   produtos: "/#produtos",
-  categorias: "/#categorias",
-  marketplaces: "/#marketplaces",
-  contato: "/#contato",
+  contato: "/contato",
 };
-
-export type MarketplaceKey =
-  | "mercado-livre"
-  | "shopee"
-  | "amazon"
-  | "magalu"
-  | "americanas"
-  | "aliexpress";
-
-export type MarketplaceChannel = {
-  key: MarketplaceKey;
-  name: string;
-  /** URL da loja no marketplace — configurável, sem URLs fictícias. */
-  url: string;
-  storeName: string;
-  status: "configuracao-pendente" | "ativo";
-};
-
-/** Canais de venda. Integrações reais serão implementadas em fase futura. */
-export const marketplaces: MarketplaceChannel[] = [
-  { key: "mercado-livre", name: "Mercado Livre", url: "", storeName: "", status: "configuracao-pendente" },
-  { key: "shopee", name: "Shopee", url: "", storeName: "", status: "configuracao-pendente" },
-  { key: "amazon", name: "Amazon", url: "", storeName: "", status: "configuracao-pendente" },
-  { key: "magalu", name: "Magazine Luiza", url: "", storeName: "", status: "configuracao-pendente" },
-  { key: "americanas", name: "Americanas", url: "", storeName: "", status: "configuracao-pendente" },
-  { key: "aliexpress", name: "AliExpress", url: "", storeName: "", status: "configuracao-pendente" },
-];
