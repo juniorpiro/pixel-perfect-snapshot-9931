@@ -33,7 +33,7 @@ function Checkout() {
   const navigate = useNavigate();
   const qc = useQueryClient();
   const [busy, setBusy] = useState(false);
-  const [f, setF] = useState<F>({ nome: "", documento: "", telefone: "", email: "", cep: "", endereco: "", numero: "", complemento: "", bairro: "", cidade: "", estado: "", entrega: ENTREGAS[0], forma_pagamento: PAGAMENTOS[0] });
+  const [f, setF] = useState<F>({ nome: "", documento: "", telefone: "", email: "", cep: "", endereco: "", numero: "", complemento: "", bairro: "", cidade: "", estado: "", entrega: ENTREGAS[0]!, forma_pagamento: PAGAMENTOS[0]! });
 
   useEffect(() => {
     if (!user) return;

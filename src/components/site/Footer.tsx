@@ -33,9 +33,9 @@ export function Footer() {
             </h2>
             <ul className="mt-5 space-y-2 text-sm text-white/70">
               <li>
-                <a href={sections.contato} className="transition-colors hover:text-primary">
+                <Link to="/contato" className="transition-colors hover:text-primary">
                   Contato
-                </a>
+                </Link>
               </li>
               {company.contact.whatsapp && (
                 <li>
