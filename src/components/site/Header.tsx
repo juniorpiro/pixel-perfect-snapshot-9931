@@ -6,9 +6,9 @@ import { useCart } from "@/lib/cart";
 
 const navItems = [
   { label: "Início", to: "/" },
-  { label: "A Empresa", to: "/empresa" },
+  { label: "Empresa", to: "/empresa" },
+  { label: "Soluções", to: "/solucoes" },
   { label: "Produtos", to: "/produtos" },
-  { label: "Serviços", to: "/servicos" },
   { label: "Projetos", to: "/projetos" },
   { label: "Blog", to: "/blog" },
   { label: "Contato", to: "/contato" },
@@ -48,7 +48,7 @@ export function Header() {
               <li key={item.to}>
                 <Link
                   to={item.to}
-                  activeOptions={{ exact: true }}
+                  activeOptions={{ exact: item.to === "/" }}
                   activeProps={{ className: "text-primary" }}
                   className="font-display text-sm font-semibold tracking-wide text-foreground transition-colors hover:text-primary"
                 >
@@ -72,11 +72,8 @@ export function Header() {
               {count}
             </span>
           </Link>
-          <Link to="/orcamento" className="btn-7x btn-outline-7x ml-1 hidden md:inline-flex">
-            Solicitar Orçamento
-          </Link>
           <Link to="/loja" className="btn-7x btn-primary-7x ml-1 hidden md:inline-flex">
-            Loja virtual
+            Loja
           </Link>
           <button
             type="button"
@@ -101,8 +98,8 @@ export function Header() {
               </li>
             ))}
             <li className="grid grid-cols-2 gap-2 py-3">
-              <Link to="/orcamento" onClick={() => setOpen(false)} className="btn-7x btn-outline-7x">Solicitar Orçamento</Link>
-              <Link to="/loja" onClick={() => setOpen(false)} className="btn-7x btn-primary-7x">Loja virtual</Link>
+              <Link to="/orcamento" onClick={() => setOpen(false)} className="btn-7x btn-outline-7x">Orçamento</Link>
+              <Link to="/loja" onClick={() => setOpen(false)} className="btn-7x btn-primary-7x">Loja</Link>
             </li>
           </ul>
         </nav>

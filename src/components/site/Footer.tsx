@@ -20,10 +20,13 @@ export function Footer() {
               className="h-9 w-auto brightness-0 invert"
             />
             <ul className="mt-5 space-y-2 text-sm text-white/70">
-              <li><Link to="/empresa" className="transition-colors hover:text-primary">A Empresa</Link></li>
+              <li><Link to="/" className="transition-colors hover:text-primary">Início</Link></li>
+              <li><Link to="/empresa" className="transition-colors hover:text-primary">Empresa</Link></li>
+              <li><Link to="/produtos" className="transition-colors hover:text-primary">Produtos</Link></li>
               <li><Link to="/solucoes" className="transition-colors hover:text-primary">Soluções</Link></li>
               <li><Link to="/projetos" className="transition-colors hover:text-primary">Projetos</Link></li>
               <li><Link to="/blog" className="transition-colors hover:text-primary">Blog</Link></li>
+              <li><Link to="/orcamento" className="transition-colors hover:text-primary">Solicitar orçamento</Link></li>
             </ul>
           </div>
 
