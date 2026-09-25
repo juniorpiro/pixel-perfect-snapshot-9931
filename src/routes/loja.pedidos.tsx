@@ -22,7 +22,7 @@ export const Route = createFileRoute("/loja/pedidos")({
 });
 
 export const statusLabel: Record<string, string> = {
-  novo: "Recebido", pendente: "Aguardando pagamento", pago: "Pago", enviado: "Enviado", entregue: "Entregue", cancelado: "Cancelado",
+  novo: "Recebido", aguardando_pagamento: "Aguardando pagamento", pendente: "Aguardando pagamento", pago: "Pago", enviado: "Enviado", entregue: "Entregue", cancelado: "Cancelado",
 };
 
 function Pedidos() {

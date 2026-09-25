@@ -60,7 +60,6 @@ function Checkout() {
     });
     setBusy(false);
     if (error) return toast.error(error.message);
-    await supabase.from("orders").update({ entrega: f.entrega }).eq("id", data as string);
     clear();
     qc.invalidateQueries({ queryKey: ["store-products"] });
     navigate({ to: "/loja/pedidos", search: { novo: data as string } });
