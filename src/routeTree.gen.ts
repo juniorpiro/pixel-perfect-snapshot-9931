@@ -11,7 +11,6 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/admin'
-import { Route as BlogRouteImport } from './routes/blog'
 import { Route as ContatoRouteImport } from './routes/contato'
 import { Route as EmpresaRouteImport } from './routes/empresa'
 import { Route as EntrarRouteImport } from './routes/entrar'
@@ -38,11 +37,6 @@ const IndexRoute = IndexRouteImport.update({
 const AdminRoute = AdminRouteImport.update({
   id: '/admin',
   path: '/admin',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const BlogRoute = BlogRouteImport.update({
-  id: '/blog',
-  path: '/blog',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContatoRoute = ContatoRouteImport.update({
@@ -81,14 +75,14 @@ const SolucoesRoute = SolucoesRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 const BlogIndexRoute = BlogIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => BlogRoute,
+  id: '/blog/',
+  path: '/blog/',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const BlogSlugRoute = BlogSlugRouteImport.update({
-  id: '/$slug',
-  path: '/$slug',
-  getParentRoute: () => BlogRoute,
+  id: '/blog/$slug',
+  path: '/blog/$slug',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const LojaIndexRoute = LojaIndexRouteImport.update({
   id: '/loja/',
@@ -134,7 +128,6 @@ const LojaProdutoSlugRoute = LojaProdutoSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
-  '/blog': typeof BlogRouteWithChildren
   '/contato': typeof ContatoRoute
   '/empresa': typeof EmpresaRoute
   '/entrar': typeof EntrarRoute
@@ -178,7 +171,6 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
-  '/blog': typeof BlogRouteWithChildren
   '/contato': typeof ContatoRoute
   '/empresa': typeof EmpresaRoute
   '/entrar': typeof EntrarRoute
@@ -202,7 +194,6 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/admin'
-    | '/blog'
     | '/contato'
     | '/empresa'
     | '/entrar'
@@ -245,7 +236,6 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/admin'
-    | '/blog'
     | '/contato'
     | '/empresa'
     | '/entrar'
@@ -268,7 +258,6 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRoute: typeof AdminRoute
-  BlogRoute: typeof BlogRouteWithChildren
   ContatoRoute: typeof ContatoRoute
   EmpresaRoute: typeof EmpresaRoute
   EntrarRoute: typeof EntrarRoute
@@ -276,12 +265,14 @@ export interface RootRouteChildren {
   ProdutosRoute: typeof ProdutosRoute
   ProjetosRoute: typeof ProjetosRoute
   SolucoesRoute: typeof SolucoesRoute
+  BlogSlugRoute: typeof BlogSlugRoute
   LojaCarrinhoRoute: typeof LojaCarrinhoRoute
   LojaCategoriasRoute: typeof LojaCategoriasRoute
   LojaCheckoutRoute: typeof LojaCheckoutRoute
   LojaMinhaContaRoute: typeof LojaMinhaContaRoute
   LojaPedidosRoute: typeof LojaPedidosRoute
   LojaPrateleirasRoute: typeof LojaPrateleirasRoute
+  BlogIndexRoute: typeof BlogIndexRoute
   LojaIndexRoute: typeof LojaIndexRoute
   LojaProdutoSlugRoute: typeof LojaProdutoSlugRoute
 }
@@ -300,13 +291,6 @@ declare module '@tanstack/react-router' {
       path: '/admin'
       fullPath: '/admin'
       preLoaderRoute: typeof AdminRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog': {
-      id: '/blog'
-      path: '/blog'
-      fullPath: '/blog'
-      preLoaderRoute: typeof BlogRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contato': {
@@ -360,17 +344,17 @@ declare module '@tanstack/react-router' {
     }
     '/blog/': {
       id: '/blog/'
-      path: '/'
+      path: '/blog'
       fullPath: '/blog/'
       preLoaderRoute: typeof BlogIndexRouteImport
-      parentRoute: typeof BlogRoute
+      parentRoute: typeof rootRouteImport
     }
     '/blog/$slug': {
       id: '/blog/$slug'
-      path: '/$slug'
+      path: '/blog/$slug'
       fullPath: '/blog/$slug'
       preLoaderRoute: typeof BlogSlugRouteImport
-      parentRoute: typeof BlogRoute
+      parentRoute: typeof rootRouteImport
     }
     '/loja/': {
       id: '/loja/'
@@ -431,22 +415,9 @@ declare module '@tanstack/react-router' {
   }
 }
 
-interface BlogRouteChildren {
-  BlogSlugRoute: typeof BlogSlugRoute
-  BlogIndexRoute: typeof BlogIndexRoute
-}
-
-const BlogRouteChildren: BlogRouteChildren = {
-  BlogSlugRoute: BlogSlugRoute,
-  BlogIndexRoute: BlogIndexRoute,
-}
-
-const BlogRouteWithChildren = BlogRoute._addFileChildren(BlogRouteChildren)
-
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRoute,
-  BlogRoute: BlogRouteWithChildren,
   ContatoRoute: ContatoRoute,
   EmpresaRoute: EmpresaRoute,
   EntrarRoute: EntrarRoute,
@@ -454,12 +425,14 @@ const rootRouteChildren: RootRouteChildren = {
   ProdutosRoute: ProdutosRoute,
   ProjetosRoute: ProjetosRoute,
   SolucoesRoute: SolucoesRoute,
+  BlogSlugRoute: BlogSlugRoute,
   LojaCarrinhoRoute: LojaCarrinhoRoute,
   LojaCategoriasRoute: LojaCategoriasRoute,
   LojaCheckoutRoute: LojaCheckoutRoute,
   LojaMinhaContaRoute: LojaMinhaContaRoute,
   LojaPedidosRoute: LojaPedidosRoute,
   LojaPrateleirasRoute: LojaPrateleirasRoute,
+  BlogIndexRoute: BlogIndexRoute,
   LojaIndexRoute: LojaIndexRoute,
   LojaProdutoSlugRoute: LojaProdutoSlugRoute,
 }
