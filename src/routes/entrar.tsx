@@ -25,7 +25,7 @@ export const Route = createFileRoute("/entrar")({
 function Entrar() {
   const { redirect } = Route.useSearch();
   const navigate = useNavigate();
-  const [mode, setMode] = useState<"login" | "cadastro">("login");
+  const [mode, setMode] = useState<"login" | "cadastro" | "recuperar">("login");
   const [busy, setBusy] = useState(false);
   const [f, setF] = useState({ nome: "", email: "", senha: "" });
   const target = safe(redirect);
@@ -34,7 +34,12 @@ function Entrar() {
     e.preventDefault();
     setBusy(true);
     try {
-      if (mode === "login") {
+      if (mode === "recuperar") {
+        const { error } = await supabase.auth.resetPasswordForEmail(f.email, { redirectTo: window.location.origin + "/redefinir-senha" });
+        if (error) throw error;
+        toast.success("Enviamos um link para redefinir sua senha. Confira seu e-mail.");
+        setMode("login");
+      } else if (mode === "login") {
         const { error } = await supabase.auth.signInWithPassword({ email: f.email, password: f.senha });
         if (error) throw error;
         navigate({ to: target });
@@ -76,7 +81,7 @@ function Entrar() {
   const input = "w-full rounded border border-border px-3 py-2.5 text-sm";
   return (
     <PageShell>
-      <PageIntro eyebrow="Minha conta" title={mode === "login" ? "Entrar" : "Criar conta"} />
+      <PageIntro eyebrow="Minha conta" title={mode === "login" ? "Entrar" : mode === "cadastro" ? "Criar conta" : "Recuperar senha"} />
       <section className="section-7x">
         <div className="container-7x max-w-md">
           <button type="button" onClick={google} className="btn-7x btn-outline-7x w-full">Continuar com Google</button>
@@ -90,15 +95,18 @@ function Entrar() {
             <label className="block text-sm font-semibold">E-mail
               <input required type="email" value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} className={input} autoComplete="email" />
             </label>
-            <label className="block text-sm font-semibold">Senha
+            {mode !== "recuperar" && <label className="block text-sm font-semibold">Senha
               <input required type="password" minLength={6} value={f.senha} onChange={(e) => setF({ ...f, senha: e.target.value })} className={input}
                 autoComplete={mode === "login" ? "current-password" : "new-password"} />
-            </label>
-            <button disabled={busy} className="btn-7x btn-primary-7x w-full disabled:opacity-60">{mode === "login" ? "Entrar" : "Criar conta"}</button>
+            </label>}
+            <button disabled={busy} className="btn-7x btn-primary-7x w-full disabled:opacity-60">{mode === "login" ? "Entrar" : mode === "cadastro" ? "Criar conta" : "Enviar link"}</button>
           </form>
           <button type="button" onClick={() => setMode(mode === "login" ? "cadastro" : "login")} className="mt-4 w-full text-sm font-semibold text-primary underline">
             {mode === "login" ? "Não tem conta? Cadastre-se" : "Já tem conta? Entrar"}
           </button>
+          {mode === "login" && (
+            <button type="button" onClick={() => setMode("recuperar")} className="mt-2 w-full text-sm text-muted-foreground underline">Esqueci minha senha</button>
+          )}
         </div>
       </section>
     </PageShell>
