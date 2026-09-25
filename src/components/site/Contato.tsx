@@ -1,5 +1,5 @@
 import { Building2, Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
-import { company, sections } from "@/config/site";
+import { company } from "@/config/site";
 
 export function Contato() {
   const { contact } = company;
