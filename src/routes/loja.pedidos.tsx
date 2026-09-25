@@ -5,6 +5,7 @@ import { PageIntro, PageShell } from "@/components/site/PageShell";
 import { StoreNav } from "@/components/store/StoreNav";
 import { useAuth } from "@/lib/auth";
 import { brl } from "@/lib/store";
+import { statusLabel } from "@/lib/orders";
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/loja/pedidos")({
@@ -21,9 +22,6 @@ export const Route = createFileRoute("/loja/pedidos")({
   component: Pedidos,
 });
 
-export const statusLabel: Record<string, string> = {
-  novo: "Recebido", aguardando_pagamento: "Aguardando pagamento", pendente: "Aguardando pagamento", pago: "Pago", enviado: "Enviado", entregue: "Entregue", cancelado: "Cancelado",
-};
 
 function Pedidos() {
   const { novo } = Route.useSearch();
@@ -65,6 +63,7 @@ function Pedidos() {
                     {o.order_items.map((i, k) => <li key={k}>{i.quantidade}× {i.nome}</li>)}
                   </ul>
                   <p className="mt-2 text-sm">Total: <strong>{brl(Number(o.total))}</strong> · {o.forma_pagamento} · frete a combinar</p>
+                  <Link to="/loja/pedido/$id" params={{ id: o.id }} className="mt-2 inline-block text-sm font-semibold text-primary underline">Ver detalhes</Link>
                 </li>
               ))}
             </ul>

@@ -58,6 +58,7 @@ function Conta() {
                 ))}
                 <button className="btn-7x btn-primary-7x">Salvar</button>
               </form>
+              <Enderecos userId={user.id} />
               <div className="mt-8 flex flex-wrap gap-2">
                 <Link to="/loja/pedidos" className="btn-7x btn-outline-7x">Meus pedidos</Link>
                 {isAdmin && <Link to="/admin" className="btn-7x btn-dark-7x">Painel administrativo</Link>}
@@ -68,5 +69,67 @@ function Conta() {
         </div>
       </section>
     </PageShell>
+  );
+}
+
+type Addr = { id: string; apelido: string | null; cep: string; endereco: string; numero: string; complemento: string | null; bairro: string; cidade: string; estado: string; principal: boolean };
+const EMPTY = { apelido: "", cep: "", endereco: "", numero: "", complemento: "", bairro: "", cidade: "", estado: "" };
+
+function Enderecos({ userId }: { userId: string }) {
+  const [list, setList] = useState<Addr[]>([]);
+  const [f, setF] = useState(EMPTY);
+  const [open, setOpen] = useState(false);
+  const load = () => supabase.from("addresses").select("*").order("principal", { ascending: false }).then(({ data }) => setList((data ?? []) as Addr[]));
+  useEffect(() => { load(); }, []);
+  const cep = async (v: string) => {
+    const d = v.replace(/\D/g, "");
+    if (d.length !== 8) return;
+    try {
+      const r = await fetch(`https://viacep.com.br/ws/${d}/json/`).then((x) => x.json());
+      if (!r.erro) setF((c) => ({ ...c, endereco: r.logradouro || c.endereco, bairro: r.bairro || c.bairro, cidade: r.localidade || c.cidade, estado: r.uf || c.estado }));
+    } catch {}
+  };
+  const add = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const { error } = await supabase.from("addresses").insert({ ...f, user_id: userId, principal: list.length === 0 });
+    if (error) { toast.error(error.message); return; }
+    setF(EMPTY); setOpen(false); load();
+  };
+  const principal = async (id: string) => {
+    await supabase.from("addresses").update({ principal: false }).eq("user_id", userId);
+    await supabase.from("addresses").update({ principal: true }).eq("id", id);
+    load();
+  };
+  const del = async (id: string) => { await supabase.from("addresses").delete().eq("id", id); load(); };
+  const labels: Record<keyof typeof EMPTY, string> = { apelido: "Nome (ex.: Casa, Obra)", cep: "CEP", endereco: "Endereço", numero: "Número", complemento: "Complemento", bairro: "Bairro", cidade: "Cidade", estado: "UF" };
+  return (
+    <div className="mt-10">
+      <h2 className="text-lg">Endereços salvos</h2>
+      {list.length === 0 && <p className="mt-2 text-sm text-muted-foreground">Nenhum endereço salvo.</p>}
+      <ul className="mt-2 space-y-2">
+        {list.map((a) => (
+          <li key={a.id} className="rounded border border-border p-3 text-sm">
+            <strong>{a.apelido || "Endereço"}</strong>{a.principal && <span className="ml-2 text-xs text-primary">principal</span>}
+            <p className="text-muted-foreground">{a.endereco}, {a.numero} {a.complemento} — {a.bairro}, {a.cidade}/{a.estado} · CEP {a.cep}</p>
+            <div className="mt-1 flex gap-3">
+              {!a.principal && <button type="button" onClick={() => principal(a.id)} className="font-semibold text-primary underline">Tornar principal</button>}
+              <button type="button" onClick={() => del(a.id)} className="text-muted-foreground underline">Excluir</button>
+            </div>
+          </li>
+        ))}
+      </ul>
+      {open ? (
+        <form onSubmit={add} className="mt-3 grid gap-2 sm:grid-cols-2">
+          {(Object.keys(EMPTY) as (keyof typeof EMPTY)[]).map((k) => (
+            <label key={k} className="block text-sm font-semibold">{labels[k]}
+              <input required={k !== "complemento" && k !== "apelido"} maxLength={k === "estado" ? 2 : 150} value={f[k]} onChange={(e) => setF({ ...f, [k]: e.target.value })} onBlur={k === "cep" ? (e) => cep(e.target.value) : undefined} className="mt-1 w-full rounded border border-border px-3 py-2 text-sm font-normal" />
+            </label>
+          ))}
+          <div className="flex gap-2 sm:col-span-2"><button className="btn-7x btn-primary-7x">Salvar endereço</button><button type="button" onClick={() => setOpen(false)} className="btn-7x btn-outline-7x">Cancelar</button></div>
+        </form>
+      ) : (
+        <button type="button" onClick={() => setOpen(true)} className="btn-7x btn-outline-7x mt-3">Adicionar endereço</button>
+      )}
+    </div>
   );
 }

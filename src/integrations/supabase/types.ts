@@ -14,6 +14,51 @@ export type Database = {
   }
   public: {
     Tables: {
+      addresses: {
+        Row: {
+          apelido: string | null
+          bairro: string
+          cep: string
+          cidade: string
+          complemento: string | null
+          created_at: string
+          endereco: string
+          estado: string
+          id: string
+          numero: string
+          principal: boolean
+          user_id: string
+        }
+        Insert: {
+          apelido?: string | null
+          bairro: string
+          cep: string
+          cidade: string
+          complemento?: string | null
+          created_at?: string
+          endereco: string
+          estado: string
+          id?: string
+          numero: string
+          principal?: boolean
+          user_id: string
+        }
+        Update: {
+          apelido?: string | null
+          bairro?: string
+          cep?: string
+          cidade?: string
+          complemento?: string | null
+          created_at?: string
+          endereco?: string
+          estado?: string
+          id?: string
+          numero?: string
+          principal?: boolean
+          user_id?: string
+        }
+        Relationships: []
+      }
       audit_logs: {
         Row: {
           acao: string
@@ -111,18 +156,24 @@ export type Database = {
       }
       inventory: {
         Row: {
+          minimo: number
           product_id: string
           quantidade: number
+          reservado: number
           updated_at: string
         }
         Insert: {
+          minimo?: number
           product_id: string
           quantidade?: number
+          reservado?: number
           updated_at?: string
         }
         Update: {
+          minimo?: number
           product_id?: string
           quantidade?: number
+          reservado?: number
           updated_at?: string
         }
         Relationships: [
@@ -176,6 +227,38 @@ export type Database = {
             columns: ["product_id"]
             isOneToOne: false
             referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      order_status_history: {
+        Row: {
+          created_at: string
+          id: string
+          order_id: string
+          status: string
+          user_id: string | null
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          order_id: string
+          status: string
+          user_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          order_id?: string
+          status?: string
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "order_status_history_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
             referencedColumns: ["id"]
           },
         ]

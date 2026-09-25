@@ -40,6 +40,10 @@ function Checkout() {
     supabase.from("profiles").select("nome, documento, telefone, email").eq("id", user.id).maybeSingle().then(({ data }) => {
       setF((cur) => ({ ...cur, nome: cur.nome || data?.nome || "", documento: cur.documento || data?.documento || "", telefone: cur.telefone || data?.telefone || "", email: cur.email || data?.email || (user.email ?? "") }));
     });
+    supabase.from("addresses").select("*").order("principal", { ascending: false }).limit(1).then(({ data }) => {
+      const a = data?.[0];
+      if (a) setF((c) => (c.cep ? c : { ...c, cep: a.cep, endereco: a.endereco, numero: a.numero, complemento: a.complemento ?? "", bairro: a.bairro, cidade: a.cidade, estado: a.estado }));
+    });
   }, [user]);
 
   const buscaCep = async (cep: string) => {
