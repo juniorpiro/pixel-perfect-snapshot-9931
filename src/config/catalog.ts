@@ -1,143 +1,166 @@
 /**
- * Catálogo de PRATELEIRAS DE PAREDE em MDF/madeira.
- * Modelos e medidas abaixo são exemplos de catálogo (demonstrativos) até o
- * cadastro real. Nenhum preço, SKU ou marca foi inventado.
+ * Catálogo oficial de PRATELEIRAS (43 produtos).
+ * Para adicionar novas cores/medidas/acabamentos basta incluir uma família
+ * em `families` ou novas medidas em `sizes` — a página não muda.
+ * Padrão de código: PBA + COMPRIMENTO + X + PROFUNDIDADE + X1 + ESPESSURA.
  */
 
-import pratBranca from "@/assets/prat-branca.jpg";
-import pratPreta from "@/assets/prat-preta.jpg";
-import pratAmadeirada from "@/assets/prat-amadeirada.jpg";
-import pratColorida from "@/assets/prat-colorida.jpg";
-import pratFlutuante from "@/assets/prat-flutuante.jpg";
-import pratSuporte from "@/assets/prat-suporte.jpg";
-import pratGrossa from "@/assets/prat-grossa.jpg";
-import pratSobMedida from "@/assets/prat-sob-medida.jpg";
-import pratChanfro from "@/assets/prat-chanfro.jpg";
-import pratIsolada from "@/assets/prat-isolada.jpg";
-
-export type Category = {
-  slug: string;
-  name: string;
-  description: string;
-  image: string;
-  imageAlt: string;
-};
-
-export const categories: Category[] = [
-  { slug: "brancas", name: "Prateleiras Brancas", description: "MDF branco com acabamento liso, para ambientes claros e limpos.", image: pratBranca, imageAlt: "Prateleira branca de MDF instalada em parede cinza clara" },
-  { slug: "pretas", name: "Prateleiras Pretas", description: "MDF preto fosco para composições modernas e industriais.", image: pratPreta, imageAlt: "Prateleira preta fosca de MDF fixada em parede branca" },
-  { slug: "amadeiradas", name: "Prateleiras Amadeiradas", description: "Padrões madeirados que trazem calor ao ambiente.", image: pratAmadeirada, imageAlt: "Prateleira amadeirada tom carvalho fixada na parede" },
-  { slug: "coloridas", name: "Prateleiras Coloridas", description: "Bege, cinza, verde, terracota e outras cores de MDF.", image: pratColorida, imageAlt: "Três prateleiras de MDF nas cores verde, terracota e bege" },
-  { slug: "flutuantes", name: "Prateleiras Flutuantes", description: "Fixação invisível: a chapa parece flutuar na parede.", image: pratFlutuante, imageAlt: "Prateleira flutuante cinza sem suportes aparentes" },
-  { slug: "com-suporte", name: "Prateleiras com Suporte", description: "Chapa de MDF apoiada em suportes metálicos discretos.", image: pratSuporte, imageAlt: "Prateleira de madeira apoiada em dois suportes pretos" },
-  { slug: "grossas", name: "Prateleiras Grossas", description: "Espessura robusta em MDF de 25 mm ou mais.", image: pratGrossa, imageAlt: "Detalhe da espessura de uma prateleira grossa de MDF" },
-  { slug: "sob-medida", name: "Prateleiras Sob Medida", description: "Comprimento, profundidade e cor cortados para o seu espaço.", image: pratSobMedida, imageAlt: "Marceneiro medindo chapa de MDF para prateleira sob medida" },
-];
+import avela from "@/assets/pba-avela.jpg";
+import avelaBorda from "@/assets/pba-avela-borda.jpg";
+import branco from "@/assets/prat-branca.jpg";
+import brancoBorda from "@/assets/pba-branco-borda.jpg";
+import preto from "@/assets/prat-preta.jpg";
+import pretoBorda from "@/assets/pba-preto-borda.jpg";
+import teka from "@/assets/pba-teka.jpg";
+import tekaBorda from "@/assets/pba-teka-borda.jpg";
+import chocolate from "@/assets/pba-chocolate.jpg";
+import chocolateBorda from "@/assets/pba-chocolate-borda.jpg";
 
 export type Photo = { src: string; alt: string };
 
-export type Product = {
-  id: string;
-  name: string;
-  categorySlugs: string[];
+export type Family = {
+  slug: string;
+  /** Sufixo exato usado no SKU (ex.: "UV AVELA"). */
+  skuSuffix: string;
   cor: string;
-  material: string;
-  espessura: string;
-  comprimento: string;
-  profundidade: string;
-  fixacao: string;
+  padrao: string | null;
   acabamento: string;
-  descricao: string;
+  descricaoCor: string;
   photos: Photo[];
-  /** Conteúdo demonstrativo enquanto o catálogo real não está cadastrado. */
-  demo: true;
+  /** Medidas [comprimento, profundidade] em cm. */
+  sizes: [number, number][];
 };
 
-export const products: Product[] = [
+const S = (list: string) =>
+  list.split(" ").map((s) => s.split("x").map(Number) as [number, number]);
+
+export const families: Family[] = [
   {
-    id: "flutuante-branca", name: "Prateleira Flutuante Branca", categorySlugs: ["brancas", "flutuantes"],
-    cor: "Branco", material: "MDF", espessura: "18 mm", comprimento: "80 cm", profundidade: "20 cm", fixacao: "Invisível", acabamento: "Reto",
-    descricao: "Chapa única de MDF branco com fixação oculta. Visual limpo e minimalista para salas, quartos e escritórios.",
+    slug: "uv-avela", skuSuffix: "UV AVELA", cor: "Avela", padrao: null, acabamento: "UV",
+    descricaoCor: "padrão amadeirado Avela",
     photos: [
-      { src: pratBranca, alt: "Prateleira flutuante branca instalada na parede" },
-      { src: pratChanfro, alt: "Detalhe da borda de prateleira branca de MDF" },
-    ], demo: true,
+      { src: avela, alt: "Prateleira de parede UV Avela, padrão amadeirado claro" },
+      { src: avelaBorda, alt: "Detalhe da borda e da superfície da prateleira UV Avela" },
+    ],
+    sizes: S("60x20 60x25 60x30 90x20 90x25 90x30 120x20 120x25 120x30 56x8"),
   },
   {
-    id: "flutuante-preta", name: "Prateleira Flutuante Preta", categorySlugs: ["pretas", "flutuantes"],
-    cor: "Preto", material: "MDF", espessura: "18 mm", comprimento: "100 cm", profundidade: "20 cm", fixacao: "Invisível", acabamento: "Reto",
-    descricao: "MDF preto fosco em chapa reta, fixação invisível. Ideal para composições modernas e industriais.",
-    photos: [{ src: pratPreta, alt: "Prateleira flutuante preta em parede branca" }], demo: true,
-  },
-  {
-    id: "flutuante-carvalho", name: "Prateleira Flutuante Carvalho", categorySlugs: ["amadeiradas", "flutuantes"],
-    cor: "Amadeirado", material: "MDF", espessura: "25 mm", comprimento: "90 cm", profundidade: "20 cm", fixacao: "Invisível", acabamento: "Reto",
-    descricao: "Padrão amadeirado tom carvalho com fixação oculta, trazendo calor ao ambiente sem perder a leveza.",
+    slug: "uv-branco-artigo", skuSuffix: "UV BRANCO ARTIGO", cor: "Branco", padrao: "Artigo", acabamento: "UV",
+    descricaoCor: "branco liso com revestimento UV",
     photos: [
-      { src: pratAmadeirada, alt: "Prateleira amadeirada instalada em parede off-white" },
-      { src: pratIsolada, alt: "Prateleira amadeirada isolada em fundo branco" },
-    ], demo: true,
+      { src: branco, alt: "Prateleira de parede UV Branco Artigo, branca lisa" },
+      { src: brancoBorda, alt: "Detalhe da borda e da superfície da prateleira UV Branco Artigo" },
+    ],
+    sizes: S("60x20 60x25 60x30 90x20 90x25 90x30 120x20 120x25 120x30"),
   },
   {
-    id: "flutuante-cinza", name: "Prateleira Flutuante Cinza", categorySlugs: ["coloridas", "flutuantes"],
-    cor: "Cinza", material: "MDF", espessura: "18 mm", comprimento: "120 cm", profundidade: "20 cm", fixacao: "Invisível", acabamento: "Reto",
-    descricao: "Chapa longa em MDF cinza com fixação totalmente oculta. A peça parece flutuar na parede.",
-    photos: [{ src: pratFlutuante, alt: "Prateleira flutuante cinza longa sem suportes aparentes" }], demo: true,
-  },
-  {
-    id: "colorida", name: "Prateleira MDF Colorida", categorySlugs: ["coloridas", "flutuantes"],
-    cor: "Colorido", material: "MDF", espessura: "18 mm", comprimento: "100 cm", profundidade: "15 cm", fixacao: "Invisível", acabamento: "Reto",
-    descricao: "Disponível em verde, terracota, bege e outras cores de MDF. Combine cores na mesma parede.",
-    photos: [{ src: pratColorida, alt: "Prateleiras de MDF nas cores verde, terracota e bege" }], demo: true,
-  },
-  {
-    id: "com-suporte", name: "Prateleira Amadeirada com Suporte", categorySlugs: ["amadeiradas", "com-suporte"],
-    cor: "Amadeirado", material: "MDF", espessura: "18 mm", comprimento: "80 cm", profundidade: "20 cm", fixacao: "Suporte aparente", acabamento: "Reto",
-    descricao: "Chapa de MDF amadeirado apoiada em dois suportes metálicos pretos discretos. Maior capacidade de carga.",
+    slug: "uv-preto", skuSuffix: "UV PRETO", cor: "Preto", padrao: null, acabamento: "UV",
+    descricaoCor: "preto com revestimento UV",
     photos: [
-      { src: pratSuporte, alt: "Prateleira amadeirada com suportes metálicos pretos" },
-      { src: pratIsolada, alt: "Chapa amadeirada isolada mostrando espessura e profundidade" },
-    ], demo: true,
+      { src: preto, alt: "Prateleira de parede UV Preto instalada em parede branca" },
+      { src: pretoBorda, alt: "Detalhe da borda e da superfície da prateleira UV Preto" },
+    ],
+    sizes: S("60x20 60x25 60x30 90x20 90x25 90x30 120x20 120x25 120x30 56x8"),
   },
   {
-    id: "grossa", name: "Prateleira MDF Grossa", categorySlugs: ["amadeiradas", "grossas", "flutuantes"],
-    cor: "Amadeirado", material: "MDF", espessura: "50 mm", comprimento: "100 cm", profundidade: "25 cm", fixacao: "Invisível", acabamento: "Reto",
-    descricao: "Visual robusto com grande espessura aparente. Destaca a profundidade da peça e o padrão madeirado.",
+    slug: "uv-teka-madri", skuSuffix: "UV TEKA MADRI", cor: "Teka Madri", padrao: null, acabamento: "UV",
+    descricaoCor: "padrão amadeirado Teka Madri",
     photos: [
-      { src: pratGrossa, alt: "Detalhe da espessura de prateleira grossa de MDF" },
-      { src: pratAmadeirada, alt: "Prateleira amadeirada instalada na parede" },
-    ], demo: true,
+      { src: teka, alt: "Prateleira de parede UV Teka Madri, padrão amadeirado" },
+      { src: tekaBorda, alt: "Detalhe da borda e da superfície da prateleira UV Teka Madri" },
+    ],
+    sizes: S("60x20 60x30 90x20 120x20 120x30"),
   },
   {
-    id: "chanfro-branca", name: "Prateleira Branca com Chanfro", categorySlugs: ["brancas", "flutuantes"],
-    cor: "Branco", material: "MDF", espessura: "25 mm", comprimento: "80 cm", profundidade: "20 cm", fixacao: "Invisível", acabamento: "Chanfrado",
-    descricao: "Borda frontal com chanfro inclinado, que deixa a prateleira visualmente mais fina e sofisticada.",
+    slug: "uv-chocolate", skuSuffix: "UV CHOCOLATE", cor: "Chocolate", padrao: null, acabamento: "UV",
+    descricaoCor: "marrom chocolate com revestimento UV",
     photos: [
-      { src: pratChanfro, alt: "Detalhe do chanfro na borda de prateleira branca" },
-      { src: pratBranca, alt: "Prateleira branca instalada na parede" },
-    ], demo: true,
-  },
-  {
-    id: "sob-medida", name: "Prateleira Sob Medida", categorySlugs: ["sob-medida"],
-    cor: "Sob consulta", material: "MDF", espessura: "Sob consulta", comprimento: "Sob consulta", profundidade: "Sob consulta", fixacao: "Sob consulta", acabamento: "Sob consulta",
-    descricao: "Informe as medidas do seu espaço, a cor e o tipo de fixação. Cortamos a chapa de MDF para você.",
-    photos: [
-      { src: pratSobMedida, alt: "Marceneiro medindo chapa de MDF para prateleira sob medida" },
-      { src: pratIsolada, alt: "Chapa de MDF amadeirada isolada" },
-    ], demo: true,
+      { src: chocolate, alt: "Prateleira de parede UV Chocolate, marrom" },
+      { src: chocolateBorda, alt: "Detalhe da borda e da superfície da prateleira UV Chocolate" },
+    ],
+    sizes: S("60x20 60x25 60x30 90x20 90x25 90x30 120x20 120x25 120x30"),
   },
 ];
 
-export const filterKeys = [
-  { key: "cor", label: "Cor" },
-  { key: "comprimento", label: "Comprimento" },
-  { key: "profundidade", label: "Profundidade" },
-  { key: "espessura", label: "Espessura" },
-  { key: "fixacao", label: "Tipo de fixação" },
-  { key: "material", label: "Material" },
-  { key: "acabamento", label: "Acabamento" },
+export type Product = {
+  slug: string;
+  sku: string;
+  name: string;
+  categoria: string;
+  subcategoria: string;
+  familySlug: string;
+  cor: string;
+  padrao: string | null;
+  acabamento: string;
+  material: string;
+  comprimento: number;
+  profundidade: number;
+  espessura: number;
+  tipo: string;
+  descricao: string;
+  photos: Photo[];
+  status: "ativo" | "inativo";
+  disponibilidade: string;
+};
+
+const ESPESSURA = 1.5;
+export const fmt = (n: number) => String(n).replace(".", ",");
+
+export const products: Product[] = families.flatMap((f) =>
+  f.sizes.map(([c, p]) => {
+    const sku = `PBA${c}X${p}X1 ${fmt(ESPESSURA)}CM ${f.skuSuffix}`;
+    return {
+      slug: `pba${c}x${p}x1-${f.slug}`,
+      sku,
+      name: `PRATELEIRA ${sku}`,
+      categoria: "Prateleiras",
+      subcategoria: `UV ${f.cor}${f.padrao ? " " + f.padrao : ""}`,
+      familySlug: f.slug,
+      cor: f.cor,
+      padrao: f.padrao,
+      acabamento: f.acabamento,
+      material: "MDF",
+      comprimento: c,
+      profundidade: p,
+      espessura: ESPESSURA,
+      tipo: "Prateleira de parede",
+      descricao: `Prateleira de parede em MDF com acabamento UV, ${f.descricaoCor}. Medidas: ${c} cm de comprimento, ${p} cm de profundidade e ${fmt(ESPESSURA)} cm de espessura.`,
+      photos: f.photos,
+      status: "ativo" as const,
+      disponibilidade: "Consulte disponibilidade",
+    };
+  }),
+);
+
+export const getProduct = (slug: string) => products.find((p) => p.slug === slug);
+
+export const dims = (p: Product) =>
+  `${p.comprimento} × ${p.profundidade} × ${fmt(p.espessura)} cm`;
+
+export const finishLabel = (p: Product) =>
+  `${p.acabamento} ${p.cor}${p.padrao ? " " + p.padrao : ""}`;
+
+const norm = (s: string) =>
+  s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, " ").trim();
+
+/** Busca por SKU, nome, cor, medida (ex.: 120x30) e acabamento. */
+export function matchesSearch(p: Product, q: string) {
+  const query = norm(q);
+  if (!query) return true;
+  const hay = norm(
+    [p.name, p.sku, p.cor, p.padrao ?? "", finishLabel(p), `${p.comprimento}x${p.profundidade}`, dims(p)].join(" "),
+  );
+  return query.split(" ").every((t) => hay.includes(t));
+}
+
+export const filterDefs = [
+  { key: "cor", label: "Cor", get: (p: Product) => p.cor },
+  { key: "acabamento", label: "Acabamento", get: (p: Product) => p.acabamento },
+  { key: "comprimento", label: "Comprimento", get: (p: Product) => `${p.comprimento} cm` },
+  { key: "profundidade", label: "Profundidade", get: (p: Product) => `${p.profundidade} cm` },
+  { key: "espessura", label: "Espessura", get: (p: Product) => `${fmt(p.espessura)} cm` },
 ] as const;
 
-export type FilterKey = (typeof filterKeys)[number]["key"];
+export type FilterKey = (typeof filterDefs)[number]["key"];
 
 export const CATEGORY_EVENT = "7x:categoria";
