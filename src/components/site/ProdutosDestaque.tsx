@@ -14,10 +14,10 @@ type Filters = Partial<Record<FilterKey, string>>;
 
 function quoteHref(product: Product) {
   const msg = `Olá, 7X! Gostaria de um orçamento para: ${product.name}.`;
-  const wa = String(company.whatsapp ?? "").replace(/\D/g, "");
+  const wa = String(company.contact.whatsapp).replace(/\D/g, "");
   if (wa) return `https://wa.me/${wa}?text=${encodeURIComponent(msg)}`;
-  if (company.email)
-    return `mailto:${company.email}?subject=${encodeURIComponent("Orçamento — " + product.name)}&body=${encodeURIComponent(msg)}`;
+  if (company.contact.email)
+    return `mailto:${company.contact.email}?subject=${encodeURIComponent("Orçamento — " + product.name)}&body=${encodeURIComponent(msg)}`;
   return sections.contato;
 }
 
@@ -73,8 +73,8 @@ function ProductModal({ product, onClose }: { product: Product; onClose: () => v
         <div className="grid md:grid-cols-2">
           <div className="bg-secondary p-4">
             <img
-              src={product.photos[active].src}
-              alt={product.photos[active].alt}
+              src={product.photos[active]!.src}
+              alt={product.photos[active]!.alt}
               width={1024}
               height={800}
               className="aspect-[4/3] w-full rounded object-cover"
@@ -216,8 +216,8 @@ export function ProdutosDestaque() {
               <li key={product.id} className="card-7x flex flex-col bg-background">
                 <button type="button" onClick={() => setOpen(product)} className="block text-left" aria-label={`Ver detalhes de ${product.name}`}>
                   <img
-                    src={product.photos[0].src}
-                    alt={product.photos[0].alt}
+                    src={product.photos[0]!.src}
+                    alt={product.photos[0]!.alt}
                     width={1024}
                     height={800}
                     loading="lazy"
