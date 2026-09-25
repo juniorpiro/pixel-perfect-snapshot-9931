@@ -1,5 +1,6 @@
+import { Link } from "@tanstack/react-router";
 import logo from "@/assets/logo-7x.png.asset.json";
-import { company, marketplaces, sections } from "@/config/site";
+import { company } from "@/config/site";
 
 export function Footer() {
   const social = Object.entries(company.social).filter(([, url]) => url.length > 0);
@@ -19,26 +20,10 @@ export function Footer() {
               className="h-9 w-auto brightness-0 invert"
             />
             <ul className="mt-5 space-y-2 text-sm text-white/70">
-              <li>
-                <a href={sections.sobre} className="transition-colors hover:text-primary">
-                  Sobre a empresa
-                </a>
-              </li>
-              <li>
-                <a href={sections.produtos} className="transition-colors hover:text-primary">
-                  Produtos
-                </a>
-              </li>
-              <li>
-                <a href={sections.categorias} className="transition-colors hover:text-primary">
-                  Categorias
-                </a>
-              </li>
-              <li>
-                <a href={sections.marketplaces} className="transition-colors hover:text-primary">
-                  Loja
-                </a>
-              </li>
+              <li><Link to="/empresa" className="transition-colors hover:text-primary">A Empresa</Link></li>
+              <li><Link to="/servicos" className="transition-colors hover:text-primary">Serviços</Link></li>
+              <li><Link to="/projetos" className="transition-colors hover:text-primary">Projetos</Link></li>
+              <li><Link to="/blog" className="transition-colors hover:text-primary">Blog</Link></li>
             </ul>
           </div>
 
@@ -79,29 +64,16 @@ export function Footer() {
 
           <div>
             <h2 className="font-display text-sm font-bold uppercase tracking-widest text-white">
-              Marketplaces
+              Loja virtual
             </h2>
             <ul className="mt-5 space-y-2 text-sm text-white/70">
-              {marketplaces.map((channel) =>
-                channel.url ? (
-                  <li key={channel.key}>
-                    <a
-                      href={channel.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="transition-colors hover:text-primary"
-                    >
-                      {channel.name}
-                    </a>
-                  </li>
-                ) : (
-                  <li key={channel.key} className="text-white/50">
-                    {channel.name} <span className="text-xs">(em configuração)</span>
-                  </li>
-                ),
-              )}
+              <li><Link to="/loja" className="transition-colors hover:text-primary">Página da loja</Link></li>
+              <li><Link to="/loja/prateleiras" className="transition-colors hover:text-primary">Prateleiras</Link></li>
+              <li><Link to="/loja/carrinho" className="transition-colors hover:text-primary">Carrinho</Link></li>
+              <li><Link to="/loja/conta" className="transition-colors hover:text-primary">Minha conta</Link></li>
             </ul>
           </div>
+
 
           <div>
             <h2 className="font-display text-sm font-bold uppercase tracking-widest text-white">
