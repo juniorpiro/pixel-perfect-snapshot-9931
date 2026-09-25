@@ -45,12 +45,12 @@ export const seo = {
 
 /** Seções internas da Home (âncoras reais, sem links quebrados). */
 export const sections = {
-  inicio: "#inicio",
-  sobre: "#sobre",
-  produtos: "#produtos",
-  categorias: "#categorias",
-  marketplaces: "#marketplaces",
-  contato: "#contato",
+  inicio: "/#inicio",
+  sobre: "/#sobre",
+  produtos: "/#produtos",
+  categorias: "/#categorias",
+  marketplaces: "/#marketplaces",
+  contato: "/#contato",
 };
 
 export type MarketplaceKey =
