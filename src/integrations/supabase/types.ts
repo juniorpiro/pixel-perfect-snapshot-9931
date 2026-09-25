@@ -127,6 +127,48 @@ export type Database = {
           },
         ]
       }
+      financial_entries: {
+        Row: {
+          categoria: string | null
+          created_at: string
+          descricao: string
+          id: string
+          observacao: string | null
+          pago_em: string | null
+          status: string
+          tipo: string
+          updated_at: string
+          valor: number
+          vencimento: string
+        }
+        Insert: {
+          categoria?: string | null
+          created_at?: string
+          descricao: string
+          id?: string
+          observacao?: string | null
+          pago_em?: string | null
+          status?: string
+          tipo: string
+          updated_at?: string
+          valor: number
+          vencimento?: string
+        }
+        Update: {
+          categoria?: string | null
+          created_at?: string
+          descricao?: string
+          id?: string
+          observacao?: string | null
+          pago_em?: string | null
+          status?: string
+          tipo?: string
+          updated_at?: string
+          valor?: number
+          vencimento?: string
+        }
+        Relationships: []
+      }
       integrations: {
         Row: {
           ativo: boolean

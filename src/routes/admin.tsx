@@ -8,12 +8,14 @@ import { useAuth } from "@/lib/auth";
 import { brl } from "@/lib/store";
 import { ORDER_STATUS, statusLabel } from "@/lib/orders";
 import { supabase } from "@/integrations/supabase/client";
+import { Financeiro } from "@/components/admin/Financeiro";
 
 const TABS = {
   dashboard: "Dashboard",
   produtos: "Produtos, preços e estoque",
   estoque: "Movimentações de estoque",
   pedidos: "Pedidos",
+  financeiro: "Financeiro",
   orcamentos: "Orçamentos",
   clientes: "Clientes",
   integracoes: "Integrações / Marketplaces",
@@ -73,6 +75,7 @@ function Admin() {
           {aba === "produtos" && <Produtos />}
           {aba === "estoque" && <Movimentos />}
           {aba === "pedidos" && <PedidosAdmin />}
+          {aba === "financeiro" && <Financeiro />}
           {aba === "orcamentos" && <Orcamentos />}
           {aba === "clientes" && <Clientes />}
           {aba === "integracoes" && <Integracoes />}
