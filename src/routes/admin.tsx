@@ -385,10 +385,10 @@ function ImportExport({ data, onDone }: { data: AdminProduct[]; onDone: () => vo
       const get = (k: string) => v[cols.indexOf(k)];
       const p = bySku.get(get("sku") ?? "");
       if (!p) { skip++; continue; }
-      const patch: Record<string, unknown> = {};
+      const patch: { preco?: number | null; peso_kg?: number | null; status?: string } = {};
       if (cols.includes("preco")) patch.preco = num(get("preco"));
       if (cols.includes("peso_kg")) patch.peso_kg = num(get("peso_kg"));
-      if (cols.includes("status") && ["ativo", "inativo"].includes(get("status") ?? "")) patch.status = get("status");
+      if (cols.includes("status") && ["ativo", "inativo"].includes(get("status") ?? "")) patch.status = get("status")!;
       if (Object.keys(patch).length) await supabase.from("products").update(patch).eq("id", p.id);
       if (cols.includes("estoque") || cols.includes("minimo")) {
         const q = cols.includes("estoque") ? Math.max(0, parseInt(get("estoque") || "0", 10)) : p.inventory?.quantidade ?? 0;
