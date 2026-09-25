@@ -10,43 +10,33 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as PrateleirasSlugRouteImport } from './routes/prateleiras.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PrateleirasSlugRoute = PrateleirasSlugRouteImport.update({
-  id: '/prateleiras/$slug',
-  path: '/prateleiras/$slug',
-  getParentRoute: () => rootRouteImport,
-} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/prateleiras/$slug': typeof PrateleirasSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/prateleiras/$slug': typeof PrateleirasSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/prateleiras/$slug': typeof PrateleirasSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/prateleiras/$slug'
+  fullPaths: '/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/prateleiras/$slug'
-  id: '__root__' | '/' | '/prateleiras/$slug'
+  to: '/'
+  id: '__root__' | '/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  PrateleirasSlugRoute: typeof PrateleirasSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -58,19 +48,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/prateleiras/$slug': {
-      id: '/prateleiras/$slug'
-      path: '/prateleiras/$slug'
-      fullPath: '/prateleiras/$slug'
-      preLoaderRoute: typeof PrateleirasSlugRouteImport
-      parentRoute: typeof rootRouteImport
-    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  PrateleirasSlugRoute: PrateleirasSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
