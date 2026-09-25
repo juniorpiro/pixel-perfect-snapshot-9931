@@ -50,9 +50,9 @@ export function Financeiro() {
   const add = async (ev: React.FormEvent) => {
     ev.preventDefault();
     const valor = Number(f.valor.replace(",", "."));
-    if (!f.descricao.trim() || !(valor > 0)) return toast.error("Informe descrição e valor.");
+    if (!f.descricao.trim() || !(valor > 0)) { toast.error("Informe descrição e valor."); return; }
     const { error } = await supabase.from("financial_entries").insert({ tipo: f.tipo, descricao: f.descricao.trim(), categoria: f.categoria.trim() || null, valor, vencimento: f.vencimento });
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success("Lançamento salvo");
     setF({ ...f, descricao: "", categoria: "", valor: "" });
     refresh();
