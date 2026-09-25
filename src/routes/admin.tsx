@@ -35,7 +35,7 @@ export const Route = createFileRoute("/admin")({
 
 const log = (acao: string, entidade: string, entidade_id: string, detalhes: object) =>
   supabase.auth.getUser().then(({ data }) =>
-    supabase.from("audit_logs").insert({ acao, entidade, entidade_id, detalhes: detalhes as never, user_id: data.user?.id }),
+    supabase.from("audit_logs").insert({ acao, entidade, entidade_id, detalhes: detalhes as never, user_id: data.user?.id ?? null }),
   );
 
 function Admin() {
@@ -171,10 +171,10 @@ function ProdutoRow({ p, onSaved }: { p: AdminProduct; onSaved: () => void }) {
     const inv = estoque !== before ? await supabase.from("inventory").upsert({ product_id: p.id, quantidade: estoque, updated_at: new Date().toISOString() }) : { error: null };
     if (!error && !inv.error && estoque !== before) {
       const { data } = await supabase.auth.getUser();
-      await supabase.from("stock_movements").insert({ product_id: p.id, delta: estoque - before, motivo: "ajuste_admin", user_id: data.user?.id });
+      await supabase.from("stock_movements").insert({ product_id: p.id, delta: estoque - before, motivo: "ajuste_admin", user_id: data.user?.id ?? null });
     }
     setBusy(false);
-    if (error || inv.error) return toast.error((error ?? inv.error)!.message);
+    if (error || inv.error) { toast.error((error ?? inv.error)!.message); return; }
     log("atualizar", "produto", p.id, { sku: p.sku, preco, estoque, peso });
     toast.success(`${p.sku} salvo`);
     onSaved();
@@ -209,7 +209,7 @@ function PedidosAdmin() {
   });
   const setStatus = async (id: string, status: string) => {
     const { error } = await supabase.from("orders").update({ status }).eq("id", id);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     log("status", "pedido", id, { status });
     qc.invalidateQueries({ queryKey: ["admin-orders"] });
   };

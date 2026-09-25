@@ -38,7 +38,7 @@ function Checkout() {
   useEffect(() => {
     if (!user) return;
     supabase.from("profiles").select("nome, documento, telefone, email").eq("id", user.id).maybeSingle().then(({ data }) => {
-      setF((cur) => ({ ...cur, nome: cur.nome || data?.nome || "", documento: cur.documento || data?.documento || "", telefone: cur.telefone || data?.telefone || "", email: cur.email || data?.email || user.email || "" }));
+      setF((cur) => ({ ...cur, nome: cur.nome || data?.nome || "", documento: cur.documento || data?.documento || "", telefone: cur.telefone || data?.telefone || "", email: cur.email || data?.email || (user.email ?? "") }));
     });
   }, [user]);
 
@@ -59,7 +59,7 @@ function Checkout() {
       _cliente: f,
     });
     setBusy(false);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     clear();
     qc.invalidateQueries({ queryKey: ["store-products"] });
     navigate({ to: "/loja/pedidos", search: { novo: data as string } });

@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 
-export type CartItem = { product_id: string; slug: string; sku: string; nome: string; preco: number; quantidade: number; image?: string };
+export type CartItem = { product_id: string; slug: string; sku: string; nome: string; preco: number; quantidade: number; image?: string | undefined };
 
 type Ctx = {
   items: CartItem[];

@@ -15,6 +15,7 @@ import { Route as BlogRouteImport } from './routes/blog'
 import { Route as ContatoRouteImport } from './routes/contato'
 import { Route as EmpresaRouteImport } from './routes/empresa'
 import { Route as EntrarRouteImport } from './routes/entrar'
+import { Route as OrcamentoRouteImport } from './routes/orcamento'
 import { Route as ProdutosRouteImport } from './routes/produtos'
 import { Route as ProjetosRouteImport } from './routes/projetos'
 import { Route as ServicosRouteImport } from './routes/servicos'
@@ -55,6 +56,11 @@ const EmpresaRoute = EmpresaRouteImport.update({
 const EntrarRoute = EntrarRouteImport.update({
   id: '/entrar',
   path: '/entrar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OrcamentoRoute = OrcamentoRouteImport.update({
+  id: '/orcamento',
+  path: '/orcamento',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProdutosRoute = ProdutosRouteImport.update({
@@ -120,6 +126,7 @@ export interface FileRoutesByFullPath {
   '/contato': typeof ContatoRoute
   '/empresa': typeof EmpresaRoute
   '/entrar': typeof EntrarRoute
+  '/orcamento': typeof OrcamentoRoute
   '/produtos': typeof ProdutosRoute
   '/projetos': typeof ProjetosRoute
   '/servicos': typeof ServicosRoute
@@ -139,6 +146,7 @@ export interface FileRoutesByTo {
   '/contato': typeof ContatoRoute
   '/empresa': typeof EmpresaRoute
   '/entrar': typeof EntrarRoute
+  '/orcamento': typeof OrcamentoRoute
   '/produtos': typeof ProdutosRoute
   '/projetos': typeof ProjetosRoute
   '/servicos': typeof ServicosRoute
@@ -159,6 +167,7 @@ export interface FileRoutesById {
   '/contato': typeof ContatoRoute
   '/empresa': typeof EmpresaRoute
   '/entrar': typeof EntrarRoute
+  '/orcamento': typeof OrcamentoRoute
   '/produtos': typeof ProdutosRoute
   '/projetos': typeof ProjetosRoute
   '/servicos': typeof ServicosRoute
@@ -180,6 +189,7 @@ export interface FileRouteTypes {
     | '/contato'
     | '/empresa'
     | '/entrar'
+    | '/orcamento'
     | '/produtos'
     | '/projetos'
     | '/servicos'
@@ -199,6 +209,7 @@ export interface FileRouteTypes {
     | '/contato'
     | '/empresa'
     | '/entrar'
+    | '/orcamento'
     | '/produtos'
     | '/projetos'
     | '/servicos'
@@ -218,6 +229,7 @@ export interface FileRouteTypes {
     | '/contato'
     | '/empresa'
     | '/entrar'
+    | '/orcamento'
     | '/produtos'
     | '/projetos'
     | '/servicos'
@@ -238,6 +250,7 @@ export interface RootRouteChildren {
   ContatoRoute: typeof ContatoRoute
   EmpresaRoute: typeof EmpresaRoute
   EntrarRoute: typeof EntrarRoute
+  OrcamentoRoute: typeof OrcamentoRoute
   ProdutosRoute: typeof ProdutosRoute
   ProjetosRoute: typeof ProjetosRoute
   ServicosRoute: typeof ServicosRoute
@@ -293,6 +306,13 @@ declare module '@tanstack/react-router' {
       path: '/entrar'
       fullPath: '/entrar'
       preLoaderRoute: typeof EntrarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/orcamento': {
+      id: '/orcamento'
+      path: '/orcamento'
+      fullPath: '/orcamento'
+      preLoaderRoute: typeof OrcamentoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/produtos': {
@@ -382,6 +402,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContatoRoute: ContatoRoute,
   EmpresaRoute: EmpresaRoute,
   EntrarRoute: EntrarRoute,
+  OrcamentoRoute: OrcamentoRoute,
   ProdutosRoute: ProdutosRoute,
   ProjetosRoute: ProjetosRoute,
   ServicosRoute: ServicosRoute,
