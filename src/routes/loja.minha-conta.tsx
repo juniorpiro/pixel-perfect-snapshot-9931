@@ -6,7 +6,7 @@ import { StoreNav } from "@/components/store/StoreNav";
 import { useAuth } from "@/lib/auth";
 import { supabase } from "@/integrations/supabase/client";
 
-export const Route = createFileRoute("/loja/conta")({
+export const Route = createFileRoute("/loja/minha-conta")({
   head: () => ({
     meta: [
       { title: "Minha conta | Loja 7X" },
@@ -45,7 +45,7 @@ function Conta() {
         <div className="container-7x max-w-lg">
           {loading ? null : !user ? (
             <div className="text-center">
-              <Link to="/entrar" search={{ redirect: "/loja/conta" }} className="btn-7x btn-primary-7x">Entrar ou criar conta</Link>
+              <Link to="/entrar" search={{ redirect: "/loja/minha-conta" }} className="btn-7x btn-primary-7x">Entrar ou criar conta</Link>
             </div>
           ) : (
             <>

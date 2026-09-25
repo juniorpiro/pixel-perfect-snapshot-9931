@@ -21,7 +21,7 @@ export function Footer() {
             />
             <ul className="mt-5 space-y-2 text-sm text-white/70">
               <li><Link to="/empresa" className="transition-colors hover:text-primary">A Empresa</Link></li>
-              <li><Link to="/servicos" className="transition-colors hover:text-primary">Serviços</Link></li>
+              <li><Link to="/solucoes" className="transition-colors hover:text-primary">Soluções</Link></li>
               <li><Link to="/projetos" className="transition-colors hover:text-primary">Projetos</Link></li>
               <li><Link to="/blog" className="transition-colors hover:text-primary">Blog</Link></li>
             </ul>
@@ -70,7 +70,7 @@ export function Footer() {
               <li><Link to="/loja" className="transition-colors hover:text-primary">Página da loja</Link></li>
               <li><Link to="/loja/prateleiras" className="transition-colors hover:text-primary">Prateleiras</Link></li>
               <li><Link to="/loja/carrinho" className="transition-colors hover:text-primary">Carrinho</Link></li>
-              <li><Link to="/loja/conta" className="transition-colors hover:text-primary">Minha conta</Link></li>
+              <li><Link to="/loja/minha-conta" className="transition-colors hover:text-primary">Minha conta</Link></li>
             </ul>
           </div>
 

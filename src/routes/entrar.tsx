@@ -6,7 +6,7 @@ import { PageIntro, PageShell } from "@/components/site/PageShell";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable/index";
 
-const safe = (r?: string) => (r && r.startsWith("/") && !r.startsWith("//") ? r : "/loja/conta");
+const safe = (r?: string) => (r && r.startsWith("/") && !r.startsWith("//") ? r : "/loja/minha-conta");
 
 export const Route = createFileRoute("/entrar")({
   validateSearch: (s) => z.object({ redirect: z.string().optional() }).parse(s),

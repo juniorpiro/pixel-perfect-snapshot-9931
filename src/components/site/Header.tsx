@@ -63,7 +63,7 @@ export function Header() {
           <Link to="/loja/prateleiras" aria-label="Buscar na loja" className={iconCls}>
             <Search className="h-5 w-5" aria-hidden="true" />
           </Link>
-          <Link to="/loja/conta" aria-label="Minha conta" className={iconCls}>
+          <Link to="/loja/minha-conta" aria-label="Minha conta" className={iconCls}>
             <User className="h-5 w-5" aria-hidden="true" />
           </Link>
           <Link to="/loja/carrinho" aria-label={`Carrinho: ${count} itens`} className={iconCls}>

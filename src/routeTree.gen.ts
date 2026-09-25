@@ -99,8 +99,8 @@ const LojaCheckoutRoute = LojaCheckoutRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 const LojaContaRoute = LojaContaRouteImport.update({
-  id: '/loja/conta',
-  path: '/loja/conta',
+  id: '/loja/minha-conta',
+  path: '/loja/minha-conta',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LojaPedidosRoute = LojaPedidosRouteImport.update({
@@ -133,7 +133,7 @@ export interface FileRoutesByFullPath {
   '/loja/carrinho': typeof LojaCarrinhoRoute
   '/loja/categorias': typeof LojaCategoriasRoute
   '/loja/checkout': typeof LojaCheckoutRoute
-  '/loja/conta': typeof LojaContaRoute
+  '/loja/minha-conta': typeof LojaContaRoute
   '/loja/pedidos': typeof LojaPedidosRoute
   '/loja/prateleiras': typeof LojaPrateleirasRoute
   '/loja/': typeof LojaIndexRoute
@@ -153,7 +153,7 @@ export interface FileRoutesByTo {
   '/loja/carrinho': typeof LojaCarrinhoRoute
   '/loja/categorias': typeof LojaCategoriasRoute
   '/loja/checkout': typeof LojaCheckoutRoute
-  '/loja/conta': typeof LojaContaRoute
+  '/loja/minha-conta': typeof LojaContaRoute
   '/loja/pedidos': typeof LojaPedidosRoute
   '/loja/prateleiras': typeof LojaPrateleirasRoute
   '/loja': typeof LojaIndexRoute
@@ -174,7 +174,7 @@ export interface FileRoutesById {
   '/loja/carrinho': typeof LojaCarrinhoRoute
   '/loja/categorias': typeof LojaCategoriasRoute
   '/loja/checkout': typeof LojaCheckoutRoute
-  '/loja/conta': typeof LojaContaRoute
+  '/loja/minha-conta': typeof LojaContaRoute
   '/loja/pedidos': typeof LojaPedidosRoute
   '/loja/prateleiras': typeof LojaPrateleirasRoute
   '/loja/': typeof LojaIndexRoute
@@ -196,7 +196,7 @@ export interface FileRouteTypes {
     | '/loja/carrinho'
     | '/loja/categorias'
     | '/loja/checkout'
-    | '/loja/conta'
+    | '/loja/minha-conta'
     | '/loja/pedidos'
     | '/loja/prateleiras'
     | '/loja/'
@@ -216,7 +216,7 @@ export interface FileRouteTypes {
     | '/loja/carrinho'
     | '/loja/categorias'
     | '/loja/checkout'
-    | '/loja/conta'
+    | '/loja/minha-conta'
     | '/loja/pedidos'
     | '/loja/prateleiras'
     | '/loja'
@@ -236,7 +236,7 @@ export interface FileRouteTypes {
     | '/loja/carrinho'
     | '/loja/categorias'
     | '/loja/checkout'
-    | '/loja/conta'
+    | '/loja/minha-conta'
     | '/loja/pedidos'
     | '/loja/prateleiras'
     | '/loja/'
@@ -364,10 +364,10 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LojaCheckoutRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/loja/conta': {
-      id: '/loja/conta'
-      path: '/loja/conta'
-      fullPath: '/loja/conta'
+    '/loja/minha-conta': {
+      id: '/loja/minha-conta'
+      path: '/loja/minha-conta'
+      fullPath: '/loja/minha-conta'
       preLoaderRoute: typeof LojaContaRouteImport
       parentRoute: typeof rootRouteImport
     }

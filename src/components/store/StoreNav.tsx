@@ -5,7 +5,7 @@ const items = [
   { to: "/loja/prateleiras", label: "Prateleiras" },
   { to: "/loja/categorias", label: "Categorias" },
   { to: "/loja/carrinho", label: "Carrinho" },
-  { to: "/loja/conta", label: "Minha Conta" },
+  { to: "/loja/minha-conta", label: "Minha Conta" },
   { to: "/loja/pedidos", label: "Pedidos" },
 ] as const;
 
