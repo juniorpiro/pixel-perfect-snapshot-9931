@@ -6,7 +6,7 @@ import { toast } from "sonner";
 import { Breadcrumb, PageShell } from "@/components/site/PageShell";
 import { StoreNav } from "@/components/store/StoreNav";
 import { PriceTag, StockTag } from "@/components/store/ProductCard";
-import { canBuy, dims, fmtNum, productPhotos, productQuery, productsQuery } from "@/lib/store";
+import { BRAND, quoteText, canBuy, dims, fmtNum, productPhotos, productQuery, productsQuery } from "@/lib/store";
 import { useCart } from "@/lib/cart";
 
 export const Route = createFileRoute("/loja/produto/$slug")({
@@ -18,7 +18,7 @@ export const Route = createFileRoute("/loja/produto/$slug")({
   head: ({ loaderData, params }) => {
     if (!loaderData) return { meta: [{ title: "Produto não encontrado | Loja 7X" }, { name: "robots", content: "noindex" }] };
     const title = `${loaderData.nome} | Loja 7X`;
-    const description = `${loaderData.nome} — ${loaderData.dims}, MDF com acabamento UV. Compre na loja 7X Madeira e Ferragens.`;
+    const description = `${loaderData.nome} — ${loaderData.dims}, MDP 15 mm, acabamento UV, cor ${loaderData.cor ?? ""}. Prateleira 7X Madeira.`;
     return {
       meta: [
         { title },
@@ -40,7 +40,7 @@ export const Route = createFileRoute("/loja/produto/$slug")({
             description,
             color: loaderData.cor ?? undefined,
             category: "Prateleiras",
-            brand: { "@type": "Brand", name: "7X Madeira e Ferragens" },
+            brand: { "@type": "Brand", name: "7X Madeira" },
             ...(loaderData.preco != null
               ? {
                   offers: {
@@ -99,6 +99,10 @@ function ProductPage() {
 
   const info: [string, string][] = [
     ["SKU", p.sku],
+    ["Marca", BRAND],
+    ["Categoria", "Prateleiras 7X Madeira"],
+    ["Dimensão", dims(p)],
+    ["Espessura", "15 mm"],
     ["Acabamento", p.acabamento ?? "—"],
     ["Cor", p.cor ?? "—"],
     ...(p.padrao ? ([["Padrão", p.padrao]] as [string, string][]) : []),
@@ -174,9 +178,12 @@ function ProductPage() {
                 <button type="button" disabled={!ok} onClick={() => { doAdd(); toast.success("Adicionado ao carrinho"); }}
                   className="btn-7x btn-outline-7x disabled:cursor-not-allowed disabled:opacity-50">Adicionar ao carrinho</button>
               </div>
-              {!ok && (
+              {p.preco == null && (
+                <Link to="/orcamento" search={{ produto: quoteText(p) }} className="btn-7x btn-primary-7x mt-3 w-full">Solicitar cotação</Link>
+              )}
+              {!ok && p.preco != null && (
                 <p className="mt-2 text-sm text-muted-foreground">
-                  {p.preco == null ? "Preço ainda não cadastrado." : "Sem estoque no momento."}{" "}
+                  Sem estoque no momento.{" "}
                   <Link to="/orcamento" className="font-semibold text-primary underline">Solicite um orçamento</Link>.
                 </p>
               )}
@@ -184,7 +191,7 @@ function ProductPage() {
           </div>
 
           <section className="mt-14" aria-labelledby="outras-medidas">
-            <h2 id="outras-medidas" className="text-xl md:text-2xl">Outras medidas disponíveis</h2>
+            <h2 id="outras-medidas" className="text-xl md:text-2xl">Produtos relacionados — outras medidas disponíveis</h2>
             <div className="rule-7x mt-3" />
             <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
               {siblings.map((s) => (

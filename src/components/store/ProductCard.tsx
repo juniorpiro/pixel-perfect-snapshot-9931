@@ -1,10 +1,10 @@
 import { Link } from "@tanstack/react-router";
 import { toast } from "sonner";
-import { brl, canBuy, dims, finishLabel, productPhotos, type StoreProduct } from "@/lib/store";
+import { brl, BRAND, canBuy, quoteText, dims, finishLabel, productPhotos, type StoreProduct } from "@/lib/store";
 import { useCart } from "@/lib/cart";
 
 export function PriceTag({ p }: { p: StoreProduct }) {
-  if (p.preco == null) return <span className="text-sm font-semibold text-muted-foreground">Preço sob consulta</span>;
+  if (p.preco == null) return <span className="text-sm font-bold uppercase text-primary">Preço sob consulta</span>;
   return <span className="font-display text-xl font-bold">{brl(Number(p.preco))}</span>;
 }
 
@@ -32,11 +32,14 @@ export function ProductCard({ p }: { p: StoreProduct }) {
           <Link to="/loja/produto/$slug" params={{ slug: p.slug }} className="hover:text-primary">{p.nome}</Link>
         </h3>
         <p className="mt-2 font-display text-lg font-bold">{dims(p)}</p>
-        <p className="text-sm text-muted-foreground">{finishLabel(p)}</p>
+        <p className="text-sm text-muted-foreground">{finishLabel(p)} · {BRAND}</p>
         <div className="mt-3 flex flex-1 items-end justify-between gap-2">
           <PriceTag p={p} />
           <StockTag p={p} />
         </div>
+        {p.preco == null ? (
+          <Link to="/orcamento" search={{ produto: quoteText(p) }} className="btn-7x btn-outline-7x mt-4 w-full">Solicitar cotação</Link>
+        ) : (
         <button
           type="button"
           disabled={!ok}
@@ -48,6 +51,7 @@ export function ProductCard({ p }: { p: StoreProduct }) {
         >
           Adicionar ao carrinho
         </button>
+        )}
       </div>
     </li>
   );

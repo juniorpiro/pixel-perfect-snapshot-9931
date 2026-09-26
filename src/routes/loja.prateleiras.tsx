@@ -11,7 +11,9 @@ import { categoriesQuery, filterDefs, matchesSearch, productsQuery, type FilterK
 const searchSchema = z.object({
   cor: z.string().optional(),
   q: z.string().optional(),
+  f_marca: z.string().optional(),
   f_cor: z.string().optional(),
+  f_preco: z.string().optional(),
   f_acabamento: z.string().optional(),
   f_comprimento: z.string().optional(),
   f_profundidade: z.string().optional(),
@@ -23,10 +25,10 @@ export const Route = createFileRoute("/loja/prateleiras")({
   validateSearch: (s) => searchSchema.parse(s),
   head: () => ({
     meta: [
-      { title: "Prateleiras de parede em MDF | Loja 7X" },
-      { name: "description", content: "43 modelos de prateleiras de parede em MDF com acabamento UV: Avela, Branco Artigo, Preto, Teka Madri e Chocolate." },
-      { property: "og:title", content: "Prateleiras de parede em MDF — Loja 7X" },
-      { property: "og:description", content: "Filtre por cor, comprimento e profundidade e compre online." },
+      { title: "Prateleiras 7X Madeira em MDP 15 mm UV | Loja 7X" },
+      { name: "description", content: "43 modelos de prateleiras 7X Madeira em MDP 15 mm com acabamento UV: Avela, Branco Artigo, Preto, Teka Madri e Chocolate." },
+      { property: "og:title", content: "Prateleiras 7X Madeira — Loja 7X" },
+      { property: "og:description", content: "Filtre por marca, cor, medida, acabamento e faixa de preço." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -73,7 +75,7 @@ function Prateleiras() {
   return (
     <PageShell>
       <PageIntro crumbs={[{ label: "Loja", to: "/loja" }, { label: "Prateleiras" }]} title={sub ? `Prateleiras ${sub.nome}` : "Prateleiras"}>
-        Prateleiras de parede em MDF com acabamento UV.
+        Prateleiras de parede em MDP com acabamento UV.
       </PageIntro>
       <StoreNav />
       <section className="section-7x bg-secondary">

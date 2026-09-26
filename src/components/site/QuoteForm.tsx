@@ -2,8 +2,8 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 
-export function QuoteForm({ label = "O que você precisa?", placeholder, cta = "Enviar", prefix = "" }: { label?: string; placeholder?: string; cta?: string; prefix?: string }) {
-  const [f, setF] = useState({ nome: "", telefone: "", email: "", mensagem: "" });
+export function QuoteForm({ label = "O que você precisa?", placeholder, cta = "Enviar", prefix = "", initial = "" }: { label?: string; placeholder?: string; cta?: string; prefix?: string; initial?: string }) {
+  const [f, setF] = useState({ nome: "", telefone: "", email: "", mensagem: initial });
   const [sent, setSent] = useState(false);
   const [busy, setBusy] = useState(false);
   const submit = async (e: React.FormEvent) => {
