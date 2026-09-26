@@ -129,7 +129,7 @@ export type FilterKey = (typeof filterDefs)[number]["key"];
 export const BRAND = "7X Madeira";
 /** Texto pré-preenchido do formulário de cotação: produto, SKU, medida, cor, marca. */
 export const quoteText = (p: StoreProduct) =>
-  `Produto: ${p.nome}\nSKU: ${p.sku}\nMedida: ${dims(p)}\nCor: ${p.cor ?? "—"}\nMarca: ${BRAND}\nQuantidade: `;
+  `Produto: ${p.nome}\nSKU: ${p.sku}\nMedida: ${dims(p)}\nCor: ${corLabel(p.cor) || "—"}\nMarca: ${BRAND}\nQuantidade: `;
 
 export const SITE_URL = "https://pixel-perfect-snapshot-9931.lovable.app";
 const COR_DISPLAY: Record<string, string> = { Avela: "Avelã" };
