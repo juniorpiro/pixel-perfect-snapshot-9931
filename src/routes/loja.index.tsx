@@ -6,10 +6,10 @@ import { CategoryGrid } from "@/components/store/CategoryGrid";
 export const Route = createFileRoute("/loja/")({
   head: () => ({
     meta: [
-      { title: "Loja virtual 7X | Prateleiras em MDF e mais" },
-      { name: "description", content: "Compre prateleiras de parede em MDF com acabamento UV na loja virtual da 7X Madeira e Ferragens." },
+      { title: "Loja virtual 7X | Prateleiras em MDP e mais" },
+      { name: "description", content: "Compre prateleiras de parede em MDP com acabamento UV na loja virtual da 7X Madeira e Ferragens." },
       { property: "og:title", content: "Loja virtual 7X Madeira e Ferragens" },
-      { property: "og:description", content: "Prateleiras de parede em MDF com acabamento UV: Avela, Branco Artigo, Preto, Teka Madri e Chocolate." },
+      { property: "og:description", content: "Prateleiras de parede em MDP com acabamento UV: Avela, Branco Artigo, Preto, Teka Madri e Chocolate." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -22,7 +22,7 @@ function LojaHome() {
   return (
     <PageShell>
       <PageIntro crumbs={[{ label: "Loja" }]} title="Loja 7X Madeira e Ferragens">
-        Prateleiras de parede em MDF com acabamento UV. Compre online e acompanhe seu pedido.
+        Prateleiras de parede em MDP com acabamento UV. Compre online e acompanhe seu pedido.
       </PageIntro>
       <StoreNav />
       <section className="section-7x">

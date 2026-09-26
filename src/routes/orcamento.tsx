@@ -7,7 +7,7 @@ const crumbs = [{ label: "Solicitar orçamento" }];
 
 export const Route = createFileRoute("/orcamento")({
   head: () => instHead("7X Madeira e Ferragens | Solicitar Orçamento", "Peça um orçamento de madeiras, MDF, ferragens e prateleiras à 7X Madeira e Ferragens.", "/orcamento", crumbs),
-  validateSearch: (s: Record<string, unknown>) => ({ produto: typeof s.produto === "string" ? s.produto.slice(0, 500) : undefined }),
+  validateSearch: (s: Record<string, unknown>): { produto?: string } => (typeof s["produto"] === "string" ? { produto: s["produto"].slice(0, 500) } : {}),
   component: Orcamento,
 });
 
