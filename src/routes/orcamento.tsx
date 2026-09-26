@@ -7,6 +7,7 @@ const crumbs = [{ label: "Solicitar orçamento" }];
 
 export const Route = createFileRoute("/orcamento")({
   head: () => instHead("7X Madeira e Ferragens | Solicitar Orçamento", "Peça um orçamento de madeiras, MDF, ferragens e prateleiras à 7X Madeira e Ferragens.", "/orcamento", crumbs),
+  validateSearch: (s: Record<string, unknown>) => ({ produto: typeof s.produto === "string" ? s.produto.slice(0, 500) : undefined }),
   component: Orcamento,
 });
 
@@ -17,6 +18,7 @@ const passos = [
 ];
 
 function Orcamento() {
+  const { produto } = Route.useSearch();
   return (
     <InstPage title="Solicitar orçamento" crumbs={crumbs} intro="Conte o que você precisa e a equipe 7X retorna com o orçamento.">
       <section className="section-7x">
@@ -30,7 +32,7 @@ function Orcamento() {
             ))}
           </ol>
           <div className="rounded border border-border p-6 md:p-8">
-            <QuoteForm label="Materiais e quantidades" placeholder="Ex.: 10 prateleiras 120x30 preto; 5 chapas MDF 15 mm branco..." cta="Enviar solicitação" prefix="[Orçamento] " />
+            <QuoteForm label="Materiais e quantidades" placeholder="Ex.: 10 prateleiras 120x30 preto; 5 chapas MDF 15 mm branco..." cta="Enviar solicitação" prefix="[Orçamento] " initial={produto ?? ""} key={produto ?? ""} />
           </div>
         </div>
       </section>

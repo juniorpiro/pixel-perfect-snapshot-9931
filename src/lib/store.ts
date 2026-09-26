@@ -116,10 +116,17 @@ export function matchesSearch(p: StoreProduct, q: string) {
 }
 
 export const filterDefs = [
+  { key: "marca", label: "Marca", get: (_p: StoreProduct) => "7X Madeira" },
   { key: "cor", label: "Cor", get: (p: StoreProduct) => p.cor ?? "" },
   { key: "acabamento", label: "Acabamento", get: (p: StoreProduct) => p.acabamento ?? "" },
   { key: "comprimento", label: "Comprimento", get: (p: StoreProduct) => `${fmtNum(p.comprimento_cm)} cm` },
   { key: "profundidade", label: "Profundidade", get: (p: StoreProduct) => `${fmtNum(p.profundidade_cm)} cm` },
   { key: "espessura", label: "Espessura", get: (p: StoreProduct) => `${fmtNum(p.espessura_cm)} cm` },
+  { key: "preco", label: "Faixa de preço", get: (p: StoreProduct) => (p.preco == null ? "Sob consulta" : Number(p.preco) < 30 ? "Até R$ 30" : Number(p.preco) < 45 ? "R$ 30 a R$ 45" : "Acima de R$ 45") },
 ] as const;
 export type FilterKey = (typeof filterDefs)[number]["key"];
+
+export const BRAND = "7X Madeira";
+/** Texto pré-preenchido do formulário de cotação: produto, SKU, medida, cor, marca. */
+export const quoteText = (p: StoreProduct) =>
+  `Produto: ${p.nome}\nSKU: ${p.sku}\nMedida: ${dims(p)}\nCor: ${p.cor ?? "—"}\nMarca: ${BRAND}\nQuantidade: `;
