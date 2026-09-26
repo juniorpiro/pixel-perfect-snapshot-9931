@@ -130,3 +130,25 @@ export const BRAND = "7X Madeira";
 /** Texto pré-preenchido do formulário de cotação: produto, SKU, medida, cor, marca. */
 export const quoteText = (p: StoreProduct) =>
   `Produto: ${p.nome}\nSKU: ${p.sku}\nMedida: ${dims(p)}\nCor: ${p.cor ?? "—"}\nMarca: ${BRAND}\nQuantidade: `;
+
+export const SITE_URL = "https://pixel-perfect-snapshot-9931.lovable.app";
+const COR_DISPLAY: Record<string, string> = { Avela: "Avelã" };
+export const corLabel = (c: string | null) => (c ? COR_DISPLAY[c] ?? c : "");
+/** Slug do banco: pba{c}x{p}x1-uv-{cor}. URL pública: /loja/prateleiras/{cor}/{c}x{p}x1-5cm */
+export const productParams = (p: Pick<StoreProduct, "slug">) => {
+  const m = p.slug.match(/^pba(\d+)x(\d+)x1-uv-(.+)$/);
+  return m ? { cor: m[3], medida: `${m[1]}x${m[2]}x1-5cm` } : { cor: "outros", medida: p.slug };
+};
+export const slugFromParams = (cor: string, medida: string) => {
+  const m = medida.match(/^(\d+)x(\d+)x1-5cm$/);
+  return m ? `pba${m[1]}x${m[2]}x1-uv-${cor}` : medida;
+};
+export const productUrl = (p: Pick<StoreProduct, "slug">) => {
+  const { cor, medida } = productParams(p);
+  return `/loja/prateleiras/${cor}/${medida}`;
+};
+/** Ex.: "Prateleira 60 x 20 x 1,5 cm Avelã" */
+export const productTitle = (p: StoreProduct) =>
+  `Prateleira ${fmtNum(p.comprimento_cm)} x ${fmtNum(p.profundidade_cm)} x ${fmtNum(p.espessura_cm)} cm ${corLabel(p.cor)}`;
+export const productAlt = (p: StoreProduct) =>
+  `Prateleira 7X Madeira ${fmtNum(p.comprimento_cm)}x${fmtNum(p.profundidade_cm)}x${fmtNum(p.espessura_cm)}cm ${corLabel(p.cor)} com acabamento UV`;
