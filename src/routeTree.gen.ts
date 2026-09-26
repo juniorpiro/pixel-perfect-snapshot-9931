@@ -30,6 +30,7 @@ import { Route as LojaPedidosRouteImport } from './routes/loja.pedidos'
 import { Route as LojaPrateleirasRouteImport } from './routes/loja.prateleiras'
 import { Route as LojaPedidoIdRouteImport } from './routes/loja.pedido.$id'
 import { Route as LojaProdutoSlugRouteImport } from './routes/loja.produto.$slug'
+import { Route as LojaPrateleirasCorMedidaRouteImport } from './routes/loja.prateleiras_.$cor.$medida'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -136,6 +137,12 @@ const LojaProdutoSlugRoute = LojaProdutoSlugRouteImport.update({
   path: '/loja/produto/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LojaPrateleirasCorMedidaRoute =
+  LojaPrateleirasCorMedidaRouteImport.update({
+    id: '/loja/prateleiras_/$cor/$medida',
+    path: '/loja/prateleiras/$cor/$medida',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -159,6 +166,7 @@ export interface FileRoutesByFullPath {
   '/loja/': typeof LojaIndexRoute
   '/loja/pedido/$id': typeof LojaPedidoIdRoute
   '/loja/produto/$slug': typeof LojaProdutoSlugRoute
+  '/loja/prateleiras/$cor/$medida': typeof LojaPrateleirasCorMedidaRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -182,6 +190,7 @@ export interface FileRoutesByTo {
   '/loja': typeof LojaIndexRoute
   '/loja/pedido/$id': typeof LojaPedidoIdRoute
   '/loja/produto/$slug': typeof LojaProdutoSlugRoute
+  '/loja/prateleiras/$cor/$medida': typeof LojaPrateleirasCorMedidaRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -206,6 +215,7 @@ export interface FileRoutesById {
   '/loja/': typeof LojaIndexRoute
   '/loja/pedido/$id': typeof LojaPedidoIdRoute
   '/loja/produto/$slug': typeof LojaProdutoSlugRoute
+  '/loja/prateleiras_/$cor/$medida': typeof LojaPrateleirasCorMedidaRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -231,6 +241,7 @@ export interface FileRouteTypes {
     | '/loja/'
     | '/loja/pedido/$id'
     | '/loja/produto/$slug'
+    | '/loja/prateleiras/$cor/$medida'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -254,6 +265,7 @@ export interface FileRouteTypes {
     | '/loja'
     | '/loja/pedido/$id'
     | '/loja/produto/$slug'
+    | '/loja/prateleiras/$cor/$medida'
   id:
     | '__root__'
     | '/'
@@ -277,6 +289,7 @@ export interface FileRouteTypes {
     | '/loja/'
     | '/loja/pedido/$id'
     | '/loja/produto/$slug'
+    | '/loja/prateleiras_/$cor/$medida'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -301,6 +314,7 @@ export interface RootRouteChildren {
   LojaIndexRoute: typeof LojaIndexRoute
   LojaPedidoIdRoute: typeof LojaPedidoIdRoute
   LojaProdutoSlugRoute: typeof LojaProdutoSlugRoute
+  LojaPrateleirasCorMedidaRoute: typeof LojaPrateleirasCorMedidaRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -452,6 +466,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LojaProdutoSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/loja/prateleiras_/$cor/$medida': {
+      id: '/loja/prateleiras_/$cor/$medida'
+      path: '/loja/prateleiras/$cor/$medida'
+      fullPath: '/loja/prateleiras/$cor/$medida'
+      preLoaderRoute: typeof LojaPrateleirasCorMedidaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -477,6 +498,7 @@ const rootRouteChildren: RootRouteChildren = {
   LojaIndexRoute: LojaIndexRoute,
   LojaPedidoIdRoute: LojaPedidoIdRoute,
   LojaProdutoSlugRoute: LojaProdutoSlugRoute,
+  LojaPrateleirasCorMedidaRoute: LojaPrateleirasCorMedidaRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -5,6 +5,7 @@ import { PageIntro, PageShell } from "@/components/site/PageShell";
 import { StoreNav } from "@/components/store/StoreNav";
 import { useCart } from "@/lib/cart";
 import { brl } from "@/lib/store";
+import { productParams } from "@/lib/store";
 
 export const Route = createFileRoute("/loja/carrinho")({
   head: () => ({
@@ -60,7 +61,7 @@ function Carrinho() {
                   <li key={i.product_id} className="flex flex-wrap items-center gap-4 p-4">
                     {i.image && <img src={i.image} alt="" width={96} height={75} className="h-16 w-20 rounded object-cover" />}
                     <div className="min-w-0 flex-1">
-                      <Link to="/loja/produto/$slug" params={{ slug: i.slug }} className="font-display text-sm font-bold hover:text-primary">{i.nome}</Link>
+                      <Link to="/loja/prateleiras/$cor/$medida" params={productParams(i)} className="font-display text-sm font-bold hover:text-primary">{i.nome}</Link>
                       <p className="text-sm text-muted-foreground">{brl(i.preco)} / un.</p>
                     </div>
                     <div className="flex items-center rounded border border-border">
