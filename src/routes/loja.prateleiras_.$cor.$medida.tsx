@@ -130,7 +130,7 @@ function ProductPage() {
           <div className="mt-6 grid gap-8 lg:grid-cols-2">
             <div>
               {photo && (
-                <img key={photo.src} src={photo.src} alt={photo.alt} width={1024} height={800} fetchPriority="high" className="aspect-[4/3] w-full rounded bg-secondary object-cover" />
+                <img key={photo.src} src={photo.src} alt={active === 0 ? productAlt(p) : photo.alt} width={1024} height={800} fetchPriority="high" className="aspect-[4/3] w-full rounded bg-secondary object-cover" />
               )}
               <div className="mt-3 flex gap-3" role="group" aria-label="Galeria de fotos">
                 {photos.map((ph, i) => (
