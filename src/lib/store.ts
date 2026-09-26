@@ -137,7 +137,7 @@ export const corLabel = (c: string | null) => (c ? COR_DISPLAY[c] ?? c : "");
 /** Slug do banco: pba{c}x{p}x1-uv-{cor}. URL pública: /loja/prateleiras/{cor}/{c}x{p}x1-5cm */
 export const productParams = (p: Pick<StoreProduct, "slug">) => {
   const m = p.slug.match(/^pba(\d+)x(\d+)x1-uv-(.+)$/);
-  return m ? { cor: m[3], medida: `${m[1]}x${m[2]}x1-5cm` } : { cor: "outros", medida: p.slug };
+  return m ? { cor: m[3] ?? "", medida: `${m[1]}x${m[2]}x1-5cm` } : { cor: "outros", medida: p.slug };
 };
 export const slugFromParams = (cor: string, medida: string) => {
   const m = medida.match(/^(\d+)x(\d+)x1-5cm$/);
